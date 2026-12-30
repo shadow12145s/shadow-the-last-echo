@@ -1,0 +1,109 @@
+{
+  "gameTitle": "SHADOW: THE LAST ECHO",
+  "schemaVersion": 1,
+  "items": [
+    {
+      "itemId": "ev_rusty_house_key",
+      "chapterIndex": 1,
+      "category": "Keys",
+      "titleEn": "Rusty House Key",
+      "titleHi": "जंग लगी घर की चाबी",
+      "isUsable": true,
+      "isConsumable": true,
+      "isImportantClue": false,
+      "linkedMissionId": "ch01_m03_the_locked_room"
+    },
+    {
+      "itemId": "ev_old_family_photo",
+      "chapterIndex": 1,
+      "category": "Photographs",
+      "titleEn": "Old Photograph",
+      "titleHi": "पुरानी तस्वीर",
+      "isUsable": false,
+      "isConsumable": false,
+      "isImportantClue": true,
+      "linkedMissionId": "ch01_m04_the_photograph"
+    },
+    {
+      "itemId": "ev_broken_trail_marker",
+      "chapterIndex": 2,
+      "category": "StoryEvidence",
+      "titleEn": "Broken Trail Marker",
+      "titleHi": "टूटा हुआ मार्ग चिह्न",
+      "maxStackSize": 3,
+      "isUsable": false,
+      "isConsumable": false,
+      "isImportantClue": true,
+      "linkedMissionId": "ch02_m02_broken_markers"
+    },
+    {
+      "itemId": "ev_meera_letter",
+      "chapterIndex": 2,
+      "category": "Documents",
+      "titleEn": "Meera's Letter",
+      "titleHi": "मीरा का पत्र",
+      "isUsable": false,
+      "isConsumable": false,
+      "isImportantClue": true,
+      "linkedMissionId": "ch02_m04_meeras_secret"
+    },
+    {
+      "itemId": "ev_fathers_diary",
+      "chapterIndex": 3,
+      "category": "Diaries",
+      "titleEn": "Father's Diary",
+      "titleHi": "पिता की डायरी",
+      "isUsable": false,
+      "isConsumable": false,
+      "isImportantClue": true,
+      "linkedMissionId": "ch03_m02_fathers_diary"
+    },
+    {
+      "itemId": "ev_tape_recording_01",
+      "chapterIndex": 3,
+      "category": "StoryEvidence",
+      "titleEn": "Hidden Recording",
+      "titleHi": "छिपी हुई रिकॉर्डिंग",
+      "hasRecordingSlot": true,
+      "isUsable": true,
+      "isConsumable": false,
+      "isImportantClue": true,
+      "linkedMissionId": "ch03_m05_the_last_recording"
+    },
+    {
+      "itemId": "item_rusted_temple_key",
+      "chapterIndex": 4,
+      "category": "Keys",
+      "titleEn": "Rusted Temple Key",
+      "titleHi": "जंग लगी मंदिर की चाबी",
+      "isUsable": true,
+      "isConsumable": true,
+      "isImportantClue": true,
+      "linkedMissionId": "ch04_m01_enter_the_temple"
+    },
+    {
+      "itemId": "ev_temple_symbol_rubbing",
+      "chapterIndex": 4,
+      "category": "AncientObjects",
+      "titleEn": "Ancient Symbol Rubbing",
+      "titleHi": "प्राचीन प्रतीक की छाप",
+      "maxStackSize": 3,
+      "isUsable": false,
+      "isConsumable": false,
+      "isImportantClue": true,
+      "linkedMissionId": "ch04_m02_ancient_symbols"
+    },
+    {
+      "itemId": "ev_final_recording",
+      "chapterIndex": 5,
+      "category": "SpecialQuestItems",
+      "titleEn": "Final Recording",
+      "titleHi": "अंतिम रिकॉर्डिंग",
+      "hasRecordingSlot": true,
+      "isUsable": true,
+      "isConsumable": false,
+      "isImportantClue": true,
+      "linkedMissionId": "ch05_m01_the_final_recording"
+    }
+  ]
+}

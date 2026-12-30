@@ -1,0 +1,37 @@
+{
+  "layout": "KaalvanVillage",
+  "chapterIndex": 1,
+  "version": 2,
+  "events": [
+    {
+      "id": "evt_ch01_start",
+      "trigger": "onSceneStart",
+      "action": "ShadowCharacter.init('SHADOW',22) + PlayerManager.spawn(0,0,12) + ShadowCameraController.snapToTarget() + AudioManager.setBiome('KaalvanVillage')"
+    },
+    {
+      "id": "evt_ch01_tick",
+      "trigger": "onFrame",
+      "action": "PlayerManager.step(dt) -> ShadowCharacter.update(dt) -> ShadowCameraController.update(dt) -> InteractionManager.updateFocus() -> UIManager.updatePlayerHud()"
+    },
+    {
+      "id": "evt_ch01_interact",
+      "trigger": "onInteractPressed",
+      "action": "InteractionManager.execute(focused, {inventoryManager}) -> Dialogue / Investigation / Pickup / Door / Bell"
+    },
+    {
+      "id": "evt_ch01_close_inspect",
+      "trigger": "onInspectClosed",
+      "action": "InteractionManager.closeInspection() -> PlayerManager.exitInvestigation() -> GameState.PLAYING"
+    },
+    {
+      "id": "evt_ch01_run",
+      "trigger": "onRunInput",
+      "action": "PlayerManager.setSprintHeld(held) -> UIManager.updateRunButton(held)"
+    },
+    {
+      "id": "evt_ch01_pause",
+      "trigger": "onVisibilityHidden",
+      "action": "GameManager.pause() + PlayerManager.clearInputs() + SaveManager.autosave()"
+    }
+  ]
+}

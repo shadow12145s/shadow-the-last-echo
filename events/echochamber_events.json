@@ -1,0 +1,28 @@
+{
+  "layout": "EchoChamber",
+  "chapterIndex": 5,
+  "title": "Chapter 5 \u2014 The Last Echo (Echo Chamber)",
+  "version": 1,
+  "events": [
+    {
+      "id": "evt_ch05_load",
+      "trigger": "onSceneStart",
+      "action": "ChapterBuilder.mount('EchoChamber') + AudioManager.setBiome('EchoChamber') + CutsceneManager.play('intro_ch05')"
+    },
+    {
+      "id": "evt_ch05_tick",
+      "trigger": "onFrame",
+      "action": "PlayerManager.step(dt) + Flashlight.update(dt) + Particles.update(dt) + AudioManager.updateFootsteps()"
+    },
+    {
+      "id": "evt_ch05_interact",
+      "trigger": "onInteractPressed",
+      "action": "InteractionManager.execute() -> Dialogue / Puzzle / Pickup / Portal"
+    },
+    {
+      "id": "evt_ch05_autosave",
+      "trigger": "onChapterCheckpoint",
+      "action": "SaveManager.saveToSlot(0, GameManager.captureSnapshot(0, true))"
+    }
+  ]
+}

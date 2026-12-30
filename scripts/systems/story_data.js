@@ -1,0 +1,296 @@
+// Complete finalized bilingual (English + Hindi) story dialogues, lore & chapter metadata for SHADOW: THE LAST ECHO
+// Preserves the single finalized cinematic ending triggered by Chapter 5 Mission 25 ('ch05_m05_the_last_echo').
+
+export const CHAPTER_META = [
+  {
+    index: 1,
+    scene: 'KaalvanVillage',
+    biome: 'KaalvanVillage',
+    titleEn: 'Chapter 1 — The Return',
+    titleHi: 'अध्याय 1 — वापसी',
+    ambience: 'assets/audio/amb_kaalvan.wav',
+    footstepSurface: 'dirt',
+    gradeFilter: 'contrast(1.06) saturate(0.95) sepia(0.08)',
+    tintOverlay: 'rgba(18, 28, 48, 0.12)',
+    nextScene: 'WhisperingForest',
+  },
+  {
+    index: 2,
+    scene: 'WhisperingForest',
+    biome: 'WhisperingForest',
+    titleEn: 'Chapter 2 — The Whispering Forest',
+    titleHi: 'अध्याय 2 — फुसफुसाता जंगल',
+    ambience: 'assets/audio/amb_forest.wav',
+    footstepSurface: 'dirt',
+    gradeFilter: 'contrast(1.1) saturate(0.82) hue-rotate(8deg)',
+    tintOverlay: 'rgba(12, 34, 30, 0.16)',
+    nextScene: 'ForgottenMansion',
+  },
+  {
+    index: 3,
+    scene: 'ForgottenMansion',
+    biome: 'ForgottenMansion',
+    titleEn: 'Chapter 3 — The Forgotten Mansion',
+    titleHi: 'अध्याय 3 — भुलाई गई हवेली',
+    ambience: 'assets/audio/amb_mansion.wav',
+    footstepSurface: 'wood',
+    gradeFilter: 'contrast(1.08) saturate(0.76) sepia(0.18)',
+    tintOverlay: 'rgba(26, 20, 18, 0.18)',
+    nextScene: 'AncientTemple',
+  },
+  {
+    index: 4,
+    scene: 'AncientTemple',
+    biome: 'AncientTemple',
+    titleEn: 'Chapter 4 — The Ancient Temple',
+    titleHi: 'अध्याय 4 — प्राचीन मंदिर',
+    ambience: 'assets/audio/amb_temple.wav',
+    footstepSurface: 'stone',
+    gradeFilter: 'contrast(1.12) saturate(1.05) sepia(0.14)',
+    tintOverlay: 'rgba(40, 22, 10, 0.14)',
+    nextScene: 'EchoChamber',
+  },
+  {
+    index: 5,
+    scene: 'EchoChamber',
+    biome: 'EchoChamber',
+    titleEn: 'Chapter 5 — The Last Echo',
+    titleHi: 'अध्याय 5 — द लास्ट इको',
+    ambience: 'assets/audio/amb_echo.wav',
+    footstepSurface: 'stone',
+    gradeFilter: 'contrast(1.15) saturate(0.92)',
+    tintOverlay: 'rgba(14, 24, 48, 0.14)',
+    nextScene: null,
+  },
+];
+
+export const DIALOGUES = {
+  dlg_ch01_baba_welcome: {
+    id: 'dlg_ch01_baba_welcome',
+    oneShot: true,
+    lines: [
+      { speakerEn: 'BABA', speakerHi: 'बाबा', en: 'You returned to Kaalvan Village after all these years, SHADOW.', hi: 'इतने वर्षों बाद तुम काल्वन गाँव लौट आए, शैडो।' },
+      { speakerEn: 'SHADOW', speakerHi: 'शैडो', en: 'Something pulled me back. That locked room in my father’s house still haunts me.', hi: 'कुछ मुझे वापस खींच लाया। मेरे पिता के घर का वह बंद कमरा आज भी मुझे बेचैन करता है।' },
+      { speakerEn: 'BABA', speakerHi: 'बाबा', en: 'Search the porch before midnight. When the temple bell tolls, the village forgets who waits outside.', hi: 'आधी रात से पहले बरामदा देखो। जब मंदिर की घंटी बजती है, गाँव भूल जाता है कि बाहर कौन इंतज़ार कर रहा है।' },
+    ],
+  },
+  dlg_ch01_meera_photo: {
+    id: 'dlg_ch01_meera_photo',
+    oneShot: true,
+    lines: [
+      { speakerEn: 'MEERA', speakerHi: 'मीरा', en: 'Your father never left willingly. Look closely at the face behind the trees in that old photograph.', hi: 'तुम्हारे पिता अपनी मर्ज़ी से नहीं गए थे। उस पुरानी तस्वीर में पेड़ों के पीछे खड़े चेहरे को ध्यान से देखो।' },
+      { speakerEn: 'SHADOW', speakerHi: 'शैडो', en: 'That symbol behind him... the same spiral is carved by the forest gate.', hi: 'उसके पीछे वह प्रतीक... यही सर्पिल जंगल के द्वार पर खुदा है।' },
+    ],
+  },
+  dlg_ch02_meera_secret: {
+    id: 'dlg_ch02_meera_secret',
+    oneShot: true,
+    lines: [
+      { speakerEn: 'MEERA', speakerHi: 'मीरा', en: 'My letter tried to warn you. Someone watches the trail whenever the mist drops low.', hi: 'मेरा पत्र तुम्हें चेतावनी देने के लिए था। जब भी धुंध नीचे उतरती है, कोई इस पगडंडी पर नज़र रखता है।' },
+      { speakerEn: 'SHADOW', speakerHi: 'शैडो', en: 'I found the broken markers. Who is The Watcher?', hi: 'मुझे टूटे हुए मार्ग चिह्न मिल गए। द वॉचर कौन है?' },
+    ],
+  },
+  dlg_ch02_watcher_reveal: {
+    id: 'dlg_ch02_watcher_reveal',
+    oneShot: true,
+    lines: [
+      { speakerEn: 'THE WATCHER', speakerHi: 'द वॉचर', en: 'Turn back, son of the Echo. The mansion keeps memories that were buried for a reason.', hi: 'लौट जाओ, इको के पुत्र। हवेली उन यादों को सहेजती है जिन्हें किसी कारण से दफ़नाया गया था।' },
+      { speakerEn: 'SHADOW', speakerHi: 'शैडो', en: 'Then I’ll dig them up myself.', hi: 'तो मैं उन्हें खुद बाहर निकालूंगा।' },
+    ],
+  },
+  dlg_ch04_keeper_confession: {
+    id: 'dlg_ch04_keeper_confession',
+    oneShot: true,
+    lines: [
+      { speakerEn: 'THE KEEPER', speakerHi: 'मंदिर का रखवाला', en: 'Your father sealed the Echo Chamber to protect Kaalvan, not to hide from you.', hi: 'तुम्हारे पिता ने इको चैंबर को काल्वन की रक्षा के लिए बंद किया था, तुमसे छिपने के लिए नहीं।' },
+      { speakerEn: 'THE KEEPER', speakerHi: 'मंदिर का रखवाला', en: 'Take the Rusted Temple Key. Only your memory can answer the Last Mechanism.', hi: 'जंग लगी मंदिर की चाबी लो। केवल तुम्हारी स्मृति ही अंतिम यंत्र को उत्तर दे सकती है।' },
+    ],
+  },
+};
+
+export const CUTSCENES = {
+  intro_ch01: {
+    id: 'intro_ch01',
+    titleEn: 'Chapter 1 — The Return',
+    titleHi: 'अध्याय 1 — वापसी',
+    lines: [
+      { speakerEn: 'NARRATOR', speakerHi: 'कथावाचक', en: 'Rain falls softly on Kaalvan Village. Twenty-two-year-old SHADOW stands where his childhood vanished.', hi: 'काल्वन गाँव पर धीमी बारिश हो रही है। बाईस वर्षीय शैडो वहीं खड़ा है जहाँ उसका बचपन खो गया था।' },
+      { speakerEn: 'SHADOW', speakerHi: 'शैडो', en: 'I remember the bell... and my father’s last whisper.', hi: 'मुझे वह घंटी याद है... और मेरे पिता की आखिरी फुसफुसाहट।' },
+    ],
+  },
+  evt_ch01_memory_echo: {
+    id: 'evt_ch01_memory_echo',
+    titleEn: 'Memory Echo',
+    titleHi: 'स्मृति की गूँज',
+    lines: [
+      { speakerEn: 'ECHO', speakerHi: 'गूँज', en: '“Remember the courtyard, SHADOW. Never open the chamber without knowing the truth.”', hi: '“इस आँगन को याद रखना, शैडो। सच जाने बिना कभी वह कक्ष मत खोलना।”' },
+    ],
+  },
+  intro_ch02: {
+    id: 'intro_ch02',
+    titleEn: 'Chapter 2 — The Whispering Forest',
+    titleHi: 'अध्याय 2 — फुसफुसाता जंगल',
+    lines: [
+      { speakerEn: 'NARRATOR', speakerHi: 'कथावाचक', en: 'Beyond the rusted gate, mist coils between ancient roots. Every breeze carries half-spoken names.', hi: 'जंग लगे द्वार के पार, प्राचीन जड़ों के बीच धुंध लिपटी है। हर हवा अधूरे नाम पुकारती है।' },
+    ],
+  },
+  intro_ch03: {
+    id: 'intro_ch03',
+    titleEn: 'Chapter 3 — The Forgotten Mansion',
+    titleHi: 'अध्याय 3 — भुलाई गई हवेली',
+    lines: [
+      { speakerEn: 'NARRATOR', speakerHi: 'कथावाचक', en: 'The ancestral mansion leans in silence. Dust floats across shafts of moonlight where Father kept his records.', hi: 'पुश्तैनी हवेली खामोशी में झुकी खड़ी है। चाँदनी की किरणों में धूल तैर रही है जहाँ पिता ने अपने रिकॉर्ड रखे थे।' },
+    ],
+  },
+  intro_ch04: {
+    id: 'intro_ch04',
+    titleEn: 'Chapter 4 — The Ancient Temple',
+    titleHi: 'अध्याय 4 — प्राचीन मंदिर',
+    lines: [
+      { speakerEn: 'NARRATOR', speakerHi: 'कथावाचक', en: 'Beneath carved sandstone pillars, ember-lit braziers guard the Three Chambers and the origin of the Echo.', hi: 'नक्काशीदार बलुआ पत्थर के स्तंभों के नीचे, अंगारों से जले पात्र तीन कक्षों और इको के उद्गम की रक्षा करते हैं।' },
+    ],
+  },
+  intro_ch05: {
+    id: 'intro_ch05',
+    titleEn: 'Chapter 5 — The Last Echo',
+    titleHi: 'अध्याय 5 — द लास्ट इको',
+    lines: [
+      { speakerEn: 'NARRATOR', speakerHi: 'कथावाचक', en: 'At the edge of memory stands the Echo Chamber — a black mirror suspended beneath timeless light.', hi: 'स्मृति के किनारे इको चैंबर स्थित है — अनंत प्रकाश के नीचे टंगा एक काला दर्पण।' },
+    ],
+  },
+  final_cinematic_ending: {
+    id: 'final_cinematic_ending',
+    isFinalEnding: true,
+    titleEn: 'THE LAST ECHO — Ending',
+    titleHi: 'द लास्ट इको — समापन',
+    lines: [
+      { speakerEn: 'FATHER (ECHO)', speakerHi: 'पिता (गूँज)', en: '“You heard every echo I left behind, my son. Kaalvan is free because you chose truth over fear.”', hi: '“तुमने मेरी छोड़ी हर गूँज सुनी, मेरे बेटे। काल्वन आज आज़ाद है क्योंकि तुमने डर पर सच को चुना।”' },
+      { speakerEn: 'SHADOW', speakerHi: 'शैडो', en: 'The bell stops ringing. For the first time in years, the dawn feels real.', hi: 'घंटी बजना रुक जाती है। वर्षों में पहली बार, यह भोर सच्ची लगती है।' },
+      { speakerEn: 'NARRATOR', speakerHi: 'कथावाचक', en: 'As light floods the Echo Chamber, the mist over Kaalvan Village dissolves into a quiet morning sky.', hi: 'जैसे ही प्रकाश इको चैंबर में भरता है, काल्वन गाँव की धुंध एक शांत सुबह के आसमान में घुल जाती है।' },
+    ],
+  },
+};
+
+// Interactive puzzle definitions linked to data/SHADOW_STORY_PUZZLES.json IDs
+export const PUZZLE_UI_CONFIG = {
+  puz_ch01_locked_room: {
+    kind: 'evidence',
+    requiredItemId: 'ev_rusty_house_key',
+    promptEn: 'Use the Rusty House Key to unlock the ancestral room.',
+    promptHi: 'पुश्तैनी कमरा खोलने के लिए जंग लगी घर की चाबी उपयोग करें।',
+    hintEn: 'Search the glowing ring near the ancestral house porch.',
+    hintHi: 'पुश्तैनी घर के बरामदे के पास चमकती जगह खोजें।',
+  },
+  puz_ch01_photograph: {
+    kind: 'symbol',
+    options: ['☾ Moon', '⟳ Spiral', '🔔 Bell', '👁 Watcher'],
+    answerIndex: 1,
+    promptEn: 'Which symbol appears behind Father in the old photograph?',
+    promptHi: 'पुरानी तस्वीर में पिता के पीछे कौन सा प्रतीक दिखाई देता है?',
+    hintEn: 'It matches the carved mark near the village path.',
+    hintHi: 'यह गाँव के रास्ते पर खुदे निशान से मेल खाता है।',
+  },
+  puz_ch02_broken_markers: {
+    kind: 'evidence',
+    requiredItemId: 'ev_broken_trail_marker',
+    promptEn: 'Inspect the trail markers guiding you through the fog.',
+    promptHi: 'धुंध में रास्ता दिखाने वाले टूटे मार्ग चिह्नों की जांच करें।',
+    hintEn: 'Collect a broken marker along the Whispering Forest path.',
+    hintHi: 'फुसफुसाते जंगल के रास्ते में एक टूटा चिह्न उठाएँ।',
+  },
+  puz_ch02_forest_path: {
+    kind: 'sequence',
+    symbols: ['North', 'East', 'Spiral', 'West'],
+    solution: [2, 0, 1],
+    promptEn: 'Align the mist trail sequence: Spiral → North → East.',
+    promptHi: 'धुंध मार्ग का क्रम मिलाएँ: सर्पिल → उत्तर → पूर्व।',
+    hintEn: 'Start with the Spiral stone.',
+    hintHi: 'सर्पिल पत्थर से शुरू करें।',
+  },
+  puz_ch02_stone_symbol: {
+    kind: 'symbol',
+    options: ['Leaf', 'Echo Ring', 'Flame', 'Sword'],
+    answerIndex: 1,
+    promptEn: 'Identify the glowing carving on the forest monolith.',
+    promptHi: 'जंगल के पत्थर पर चमकती नक्काशी पहचानें।',
+    hintEn: 'The village stone marker shared the same echo ring.',
+    hintHi: 'गाँव के पत्थर पर भी वही इको चक्र था।',
+  },
+  puz_ch03_hidden_basement: {
+    kind: 'sequence',
+    symbols: ['Bell', 'Candle', 'Key', 'Door'],
+    solution: [1, 0, 2],
+    promptEn: 'Trigger the basement latch: Candle → Bell → Key.',
+    promptHi: 'तहखाने की कुंडी खोलें: मोमबत्ती → घंटी → चाबी।',
+    hintEn: 'Light reveals the sound, sound unlocks the key.',
+    hintHi: 'रोशनी से आवाज़, आवाज़ से चाबी।',
+  },
+  puz_ch03_memory_puzzle: {
+    kind: 'evidence',
+    requiredItemId: 'ev_fathers_diary',
+    promptEn: 'Cross-reference Father’s Diary with the mansion hall.',
+    promptHi: 'हवेली के कक्ष से पिता की डायरी का मिलान करें।',
+    hintEn: 'Pick up Father’s Diary near the central study table.',
+    hintHi: 'बीच की मेज़ के पास से पिता की डायरी उठाएँ।',
+  },
+  puz_ch03_recording: {
+    kind: 'symbol',
+    options: ['Stop the Bell', 'Seal the Temple', 'Run Away', 'Burn the Diary'],
+    answerIndex: 1,
+    promptEn: 'What did Father warn must be done in the Hidden Recording?',
+    promptHi: 'छिपी रिकॉर्डिंग में पिता ने क्या करने को कहा था?',
+    hintEn: 'He acted to protect Kaalvan, not to flee.',
+    hintHi: 'वे काल्वन की रक्षा करना चाहते थे, भागना नहीं।',
+  },
+  puz_ch04_symbol_alignment: {
+    kind: 'sequence',
+    symbols: ['Sun', 'Moon', 'Echo', 'Lotus'],
+    solution: [1, 2, 0],
+    promptEn: 'Align the temple pillars: Moon → Echo → Sun.',
+    promptHi: 'मंदिर के स्तंभ मिलाएँ: चंद्र → इको → सूर्य।',
+    hintEn: 'From night, through resonance, into dawn.',
+    hintHi: 'रात से गूँज तक, और फिर भोर में।',
+  },
+  puz_ch04_three_chambers: {
+    kind: 'evidence',
+    requiredItemId: 'ev_temple_symbol_rubbing',
+    promptEn: 'Compare the Three Chambers using the Ancient Symbol Rubbing.',
+    promptHi: 'प्राचीन प्रतीक छाप से तीनों कक्षों की तुलना करें।',
+    hintEn: 'Collect the rubbing from the side alcove.',
+    hintHi: 'किनारे के आलों से प्रतीक छाप प्राप्त करें।',
+  },
+  puz_ch04_temple_mechanism: {
+    kind: 'evidence',
+    requiredItemId: 'item_rusted_temple_key',
+    promptEn: 'Insert the Rusted Temple Key into the inner sanctum lock.',
+    promptHi: 'गर्भगृह के ताले में जंग लगी मंदिर की चाबी लगाएँ।',
+    hintEn: 'Speak with The Keeper to receive the key.',
+    hintHi: 'चाबी पाने के लिए रखवाले से बात करें।',
+  },
+  puz_ch05_final_recording: {
+    kind: 'evidence',
+    requiredItemId: 'ev_final_recording',
+    promptEn: 'Play the Final Recording inside the Echo Chamber.',
+    promptHi: 'इको चैंबर के भीतर अंतिम रिकॉर्डिंग चलाएँ।',
+    hintEn: 'Find the luminous reel on the outer dais.',
+    hintHi: 'बाहरी मंच पर चमकती रील खोजें।',
+  },
+  puz_ch05_memory_reconstruction: {
+    kind: 'sequence',
+    symbols: ['Village', 'Forest', 'Mansion', 'Temple'],
+    solution: [0, 1, 2, 3],
+    promptEn: 'Reconstruct SHADOW’s journey in chronological order.',
+    promptHi: 'शैडो की यात्रा को सही क्रम में जोड़ें।',
+    hintEn: 'Kaalvan → Forest → Mansion → Temple.',
+    hintHi: 'काल्वन → जंगल → हवेली → मंदिर।',
+  },
+  puz_ch05_last_mechanism: {
+    kind: 'symbol',
+    options: ['Silence with Fear', 'Restore with Truth', 'Lock Forever', 'Forget Everything'],
+    answerIndex: 1,
+    promptEn: 'Activate the Last Echo Mechanism to complete SHADOW’s choice.',
+    promptHi: 'शैडो का अंतिम निर्णय पूरा करने हेतु लास्ट इको यंत्र सक्रिय करें।',
+    hintEn: 'Truth frees Kaalvan Village.',
+    hintHi: 'सत्य काल्वन गाँव को मुक्त करता है।',
+  },
+};

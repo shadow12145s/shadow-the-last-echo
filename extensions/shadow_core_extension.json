@@ -1,0 +1,29 @@
+{
+  "name": "ShadowCore",
+  "version": "1.0.0",
+  "description": "Complete modular runtime for SHADOW: THE LAST ECHO (5 chapters, PBR pipeline, puzzles, cutscenes, save, audio).",
+  "modules": [
+    "scripts/core/event_bus.js",
+    "scripts/core/i18n.js",
+    "scripts/core/graphics_config.js",
+    "scripts/core/game_manager.js",
+    "scripts/core/scene_manager.js",
+    "scripts/player/shadow_character.js",
+    "scripts/player/shadow_camera.js",
+    "scripts/player/flashlight.js",
+    "scripts/player/player_manager.js",
+    "scripts/systems/story_data.js",
+    "scripts/systems/interaction_manager.js",
+    "scripts/systems/dialogue_manager.js",
+    "scripts/systems/mission_manager.js",
+    "scripts/systems/inventory_manager.js",
+    "scripts/systems/puzzle_manager.js",
+    "scripts/systems/cutscene_manager.js",
+    "scripts/save/save_manager.js",
+    "scripts/audio/audio_manager.js",
+    "scripts/ui/ui_manager.js",
+    "scenes/render_pipeline.js",
+    "scenes/particle_system.js",
+    "scenes/chapter_builder.js"
+  ]
+}

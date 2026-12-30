@@ -1,0 +1,28 @@
+{
+  "layout": "WhisperingForest",
+  "chapterIndex": 2,
+  "title": "Chapter 2 \u2014 The Whispering Forest",
+  "version": 1,
+  "events": [
+    {
+      "id": "evt_ch02_load",
+      "trigger": "onSceneStart",
+      "action": "ChapterBuilder.mount('WhisperingForest') + AudioManager.setBiome('WhisperingForest') + CutsceneManager.play('intro_ch02')"
+    },
+    {
+      "id": "evt_ch02_tick",
+      "trigger": "onFrame",
+      "action": "PlayerManager.step(dt) + Flashlight.update(dt) + Particles.update(dt) + AudioManager.updateFootsteps()"
+    },
+    {
+      "id": "evt_ch02_interact",
+      "trigger": "onInteractPressed",
+      "action": "InteractionManager.execute() -> Dialogue / Puzzle / Pickup / Portal"
+    },
+    {
+      "id": "evt_ch02_autosave",
+      "trigger": "onChapterCheckpoint",
+      "action": "SaveManager.saveToSlot(0, GameManager.captureSnapshot(0, true))"
+    }
+  ]
+}

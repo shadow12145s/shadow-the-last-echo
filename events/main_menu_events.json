@@ -1,0 +1,26 @@
+{
+  "layout": "MainMenu",
+  "version": 1,
+  "events": [
+    {
+      "id": "evt_menu_init",
+      "trigger": "onSceneStart",
+      "action": "GameManager.init() + AudioManager.loadSettings() + UIManager.showMainMenu()"
+    },
+    {
+      "id": "evt_menu_play",
+      "trigger": "onPlayClicked",
+      "action": "SceneManager.loadScene('KaalvanVillage') + MissionManager.activateMission('ch01_m01_the_arrival')"
+    },
+    {
+      "id": "evt_menu_continue",
+      "trigger": "onContinueClicked",
+      "action": "SaveManager.loadSlot(0) -> SceneManager.loadScene(save.player.sceneName)"
+    },
+    {
+      "id": "evt_menu_lang",
+      "trigger": "onLanguageToggle",
+      "action": "i18n.toggleLanguage() -> UIManager.refresh()"
+    }
+  ]
+}

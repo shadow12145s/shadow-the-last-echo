@@ -1,0 +1,451 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shadow-the-last-echo.local/schemas/save_data_v1.json",
+  "title": "SHADOW: THE LAST ECHO — Save File Envelope & SaveData Schema (v1)",
+  "description": "Matches Assets/_Project/Scripts/SaveSystem/SaveSerializer.cs (SaveFileEnvelope) and SaveData.cs (v1). All collections are JsonUtility-compatible lists/primitives (no Dictionary).",
+  "type": "object",
+  "required": [
+    "saveVersion",
+    "checksumSha256",
+    "payloadJson"
+  ],
+  "properties": {
+    "saveVersion": {
+      "type": "integer",
+      "minimum": 1,
+      "const": 1
+    },
+    "checksumSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "payloadJson": {
+      "type": "string",
+      "minLength": 2,
+      "description": "UTF-8 JSON serialization of SaveData."
+    }
+  },
+  "$defs": {
+    "Vector3": {
+      "type": "object",
+      "required": [
+        "x",
+        "y",
+        "z"
+      ],
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        }
+      }
+    },
+    "SaveSlotMetadata": {
+      "type": "object",
+      "required": [
+        "slotIndex",
+        "isAutosave",
+        "saveVersion",
+        "savedAtUtcIso",
+        "chapterIndex"
+      ],
+      "properties": {
+        "slotIndex": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "isAutosave": {
+          "type": "boolean"
+        },
+        "saveVersion": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "savedAtUtcIso": {
+          "type": "string"
+        },
+        "playTimeSeconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "chapterIndex": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "chapterTitle": {
+          "type": "string"
+        },
+        "activeMissionId": {
+          "type": "string"
+        },
+        "checkpointId": {
+          "type": "string"
+        },
+        "sceneName": {
+          "type": "string"
+        }
+      }
+    },
+    "CheckpointData": {
+      "type": "object",
+      "properties": {
+        "checkpointId": {
+          "type": "string"
+        },
+        "chapterIndex": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "missionId": {
+          "type": "string"
+        },
+        "sceneName": {
+          "type": "string"
+        },
+        "position": {
+          "$ref": "#/$defs/Vector3"
+        },
+        "yawDegrees": {
+          "type": "number"
+        },
+        "activatedAtUtcIso": {
+          "type": "string"
+        }
+      }
+    },
+    "ObjectiveProgressRecord": {
+      "type": "object",
+      "required": [
+        "objectiveId",
+        "currentCount",
+        "requiredCount",
+        "isOptional",
+        "isCompleted"
+      ],
+      "properties": {
+        "objectiveId": {
+          "type": "string"
+        },
+        "currentCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "requiredCount": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "isOptional": {
+          "type": "boolean"
+        },
+        "isCompleted": {
+          "type": "boolean"
+        }
+      }
+    },
+    "MissionProgress": {
+      "type": "object",
+      "required": [
+        "missionId",
+        "chapterIndex",
+        "state",
+        "objectives"
+      ],
+      "properties": {
+        "missionId": {
+          "type": "string"
+        },
+        "chapterIndex": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "state": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4,
+          "description": "0=Locked, 1=Available, 2=Active, 3=Completed, 4=Failed"
+        },
+        "objectives": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ObjectiveProgressRecord"
+          }
+        }
+      }
+    },
+    "InventorySlot": {
+      "type": "object",
+      "required": [
+        "itemId",
+        "quantity"
+      ],
+      "properties": {
+        "itemId": {
+          "type": "string"
+        },
+        "quantity": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "acquiredOrder": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "hasBeenInspected": {
+          "type": "boolean"
+        },
+        "isPinned": {
+          "type": "boolean"
+        }
+      }
+    },
+    "PuzzleRuntimeState": {
+      "type": "object",
+      "required": [
+        "puzzleId",
+        "status"
+      ],
+      "properties": {
+        "puzzleId": {
+          "type": "string"
+        },
+        "status": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4,
+          "description": "0=Locked, 1=Inactive, 2=Active, 3=Solved, 4=Failed"
+        },
+        "attemptCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "hintsRevealed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "progressCurrent": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "progressTarget": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "enteredTokens": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "GameSettingsSaveSlice": {
+      "type": "object",
+      "properties": {
+        "language": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ],
+          "description": "0=English, 1=Hindi"
+        },
+        "qualityTierIndex": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "masterVolume": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "musicVolume": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "sfxVolume": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "cameraSensitivity": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 10.0
+        }
+      }
+    },
+    "SaveData": {
+      "type": "object",
+      "required": [
+        "saveVersion",
+        "metadata",
+        "player",
+        "activeCheckpoint",
+        "currentChapterIndex",
+        "highestUnlockedChapter",
+        "isStoryCompleted",
+        "completedChapters",
+        "activeMissionId",
+        "missionRecords",
+        "completedDialogueIds",
+        "inventorySlots",
+        "collectedEvidenceIds",
+        "consumedKeyIds",
+        "clueDiscoveryHistory",
+        "reviewedClueIds",
+        "pinnedClueIds",
+        "examinedObjectIds",
+        "completedInvestigationPuzzleIds",
+        "discoveredConnectionIds",
+        "puzzleStates",
+        "solvedPuzzleIds",
+        "settings"
+      ],
+      "properties": {
+        "saveVersion": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "metadata": {
+          "$ref": "#/$defs/SaveSlotMetadata"
+        },
+        "player": {
+          "type": "object",
+          "properties": {
+            "sceneName": {
+              "type": "string"
+            },
+            "position": {
+              "$ref": "#/$defs/Vector3"
+            },
+            "yawDegrees": {
+              "type": "number"
+            }
+          }
+        },
+        "activeCheckpoint": {
+          "$ref": "#/$defs/CheckpointData"
+        },
+        "currentChapterIndex": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "highestUnlockedChapter": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "isStoryCompleted": {
+          "type": "boolean"
+        },
+        "completedChapters": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          }
+        },
+        "activeMissionId": {
+          "type": "string"
+        },
+        "missionRecords": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/MissionProgress"
+          }
+        },
+        "completedDialogueIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "inventoryAcquireCounter": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "inventorySlots": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/InventorySlot"
+          }
+        },
+        "collectedEvidenceIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "consumedKeyIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "clueDiscoveryHistory": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "reviewedClueIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "pinnedClueIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "examinedObjectIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "completedInvestigationPuzzleIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "discoveredConnectionIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "puzzleStates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PuzzleRuntimeState"
+          }
+        },
+        "solvedPuzzleIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "settings": {
+          "$ref": "#/$defs/GameSettingsSaveSlice"
+        }
+      }
+    }
+  }
+}

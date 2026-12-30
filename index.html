@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+  <title>SHADOW: THE LAST ECHO</title>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #080c18; color: #f2f5fa; font-family: system-ui, -apple-system, 'Noto Sans Devanagari', sans-serif; }
+    #viewport { position: fixed; inset: 0; background: #080c18; transition: filter .45s ease; }
+    #gradeTint { position: fixed; inset: 0; pointer-events: none; z-index: 2; box-shadow: inset 0 0 110px rgba(0,0,0,0.58); transition: background .5s ease; }
+    .overlay { position: fixed; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 10px; background: linear-gradient(180deg, rgba(6,10,20,.84), rgba(6,10,20,.96)); z-index: 30; padding: 18px; text-align: center; overflow-y: auto; }
+    #mainMenu { display: flex; background: linear-gradient(180deg, rgba(8,12,24,.68), rgba(6,10,20,.92)), url('assets/ui/splash_1280x720.png') center/cover no-repeat; }
+    h1 { margin: 0; font-size: clamp(22px, 5vw, 44px); letter-spacing: .12em; color: #f4d38c; text-shadow: 0 2px 20px rgba(244,211,140,.28); }
+    h2 { margin: 0 0 6px; font-size: clamp(18px, 3.2vw, 26px); color: #f4d38c; }
+    .sub { color: #b8c4de; font-size: clamp(12px, 2vw, 14px); }
+    .btn { min-width: min(230px, 72vw); padding: 11px 20px; border: 1px solid rgba(244,211,140,.45); background: rgba(20,29,50,.92); color: #f5f7fb; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .btn.primary { background: linear-gradient(135deg, #b8873d, #7a521f); border-color: #f4d38c; color: #fff; }
+    .card { width: min(92vw, 560px); background: rgba(11,16,30,.96); border: 1px solid rgba(244,211,140,.42); border-radius: 14px; padding: 16px; text-align: left; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; margin: 8px 0; }
+    #hud { position: fixed; inset: 0; display: none; pointer-events: none; z-index: 10; }
+    #topLeft { position: fixed; top: max(8px, env(safe-area-inset-top)); left: max(10px, env(safe-area-inset-left)); display: flex; flex-direction: column; gap: 5px; max-width: min(290px, 56vw); }
+    #missionBox { background: rgba(10,15,26,.78); border: 1px solid rgba(244,211,140,.35); border-radius: 10px; padding: 6px 10px; }
+    #chapBadge { font-size: 10px; color: #9fc5de; letter-spacing: .04em; text-transform: uppercase; }
+    #missionTitle { font-size: clamp(11px, 2vw, 13px); font-weight: 700; color: #f4d38c; }
+    #missionObj { font-size: clamp(10px, 1.8vw, 11.5px); color: #dce4f5; margin-top: 1px; }
+    #statusBar { display: flex; align-items: center; gap: 7px; background: rgba(10,15,26,.76); border: 1px solid rgba(255,255,255,.16); border-radius: 999px; padding: 4px 10px; font-size: 10px; font-weight: 700; }
+    #stateBadge { color: #f4d38c; min-width: 58px; }
+    #staminaTrack { width: 58px; height: 6px; border-radius: 999px; background: rgba(255,255,255,.16); overflow: hidden; }
+    #staminaFill { height: 100%; width: 100%; background: #f4d38c; }
+    #topRight { position: fixed; top: max(8px, env(safe-area-inset-top)); right: max(10px, env(safe-area-inset-right)); display: flex; gap: 5px; pointer-events: auto; flex-wrap: wrap; justify-content: flex-end; }
+    .miniBtn { padding: 7px 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,.25); background: rgba(10,15,26,.82); color: #fff; font-size: 11px; font-weight: 600; cursor: pointer; }
+    .miniBtn.gold { border-color: #f4d38c; color: #f4d38c; }
+    #lookZone { position: fixed; right: 0; top: 56px; bottom: 0; width: 55%; pointer-events: auto; touch-action: none; }
+    #joystick { position: fixed; left: max(16px, env(safe-area-inset-left)); bottom: max(16px, env(safe-area-inset-bottom)); width: clamp(94px, 18vmin, 128px); height: clamp(94px, 18vmin, 128px); border-radius: 50%; background: rgba(255,255,255,.08); border: 2px solid rgba(255,255,255,.28); pointer-events: auto; touch-action: none; }
+    #knob { position: absolute; left: 50%; top: 50%; width: 42%; height: 42%; margin-left: -21%; margin-top: -21%; border-radius: 50%; background: rgba(244,211,140,.78); pointer-events: none; }
+    #actions { position: fixed; right: max(14px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 8px; pointer-events: auto; align-items: flex-end; }
+    .actRow { display: flex; gap: 8px; }
+    .actBtn { padding: clamp(9px, 1.8vmin, 13px) clamp(13px, 2.4vmin, 19px); border-radius: 999px; border: 1px solid rgba(244,211,140,.58); background: rgba(18,26,44,.88); color: #fff; font-weight: 700; font-size: clamp(11px, 2vmin, 13px); cursor: pointer; }
+    .actBtn.active { background: #f4d38c; color: #12151e; border-color: #fff; }
+    #interactBtn { display: none; background: rgba(184,135,61,.95); color: #111; }
+    #dialoguePanel, #cutsceneBar { position: fixed; left: 50%; transform: translateX(-50%); bottom: max(14px, env(safe-area-inset-bottom)); width: min(94vw, 660px); display: none; pointer-events: auto; background: rgba(7,11,20,.95); border: 1px solid rgba(244,211,140,.55); border-radius: 12px; padding: 13px 16px; z-index: 26; }
+    #cutsceneLetterboxTop, #cutsceneLetterboxBot { position: fixed; left: 0; right: 0; height: 10vh; background: #000; display: none; z-index: 25; pointer-events: none; }
+    #cutsceneLetterboxTop { top: 0; } #cutsceneLetterboxBot { bottom: 0; }
+    #speaker, #cutSpeaker { font-size: 13px; font-weight: 700; color: #f4d38c; margin-bottom: 3px; }
+    #dlgText, #cutText { font-size: 14px; line-height: 1.48; margin-bottom: 9px; }
+    #toast { position: fixed; left: 50%; top: max(12px, env(safe-area-inset-top)); transform: translateX(-50%); padding: 7px 14px; border-radius: 999px; background: rgba(244,211,140,.94); color: #12151e; font-size: 12px; font-weight: 700; opacity: 0; transition: opacity .25s; z-index: 40; max-width: 90vw; text-align: center; pointer-events: none; }
+    #loadingBar { width: min(300px, 75vw); height: 7px; background: rgba(255,255,255,.14); border-radius: 999px; overflow: hidden; }
+    #loadingFill { width: 0%; height: 100%; background: linear-gradient(90deg, #b8873d, #f4d38c); transition: width .2s; }
+    .chip { display: inline-block; padding: 4px 8px; border-radius: 6px; background: rgba(244,211,140,.14); border: 1px solid rgba(244,211,140,.35); font-size: 11px; margin: 2px; }
+    input[type=range] { accent-color: #f4d38c; width: 140px; }
+  </style>
+</head>
+<body>
+  <div id="viewport"></div>
+  <div id="gradeTint"></div>
+  <div id="toast"></div>
+  <div id="cutsceneLetterboxTop"></div>
+  <div id="cutsceneLetterboxBot"></div>
+
+  <div id="mainMenu" class="overlay">
+    <h1>SHADOW: THE LAST ECHO</h1>
+    <div class="sub" id="menuSub">Five Chapters · Mystery · Supernatural · Thriller</div>
+    <button class="btn primary" id="playBtn">New Game</button>
+    <button class="btn" id="continueBtn">Continue</button>
+    <button class="btn" id="chaptersBtn">Chapters</button>
+    <button class="btn" id="settingsBtn">Settings</button>
+    <button class="btn" id="langBtn">Language: English</button>
+  </div>
+
+  <div id="loadingScreen" class="overlay" style="z-index:35;">
+    <h2 id="loadTitle">Loading...</h2>
+    <div id="loadingBar"><div id="loadingFill"></div></div>
+    <div class="sub" id="loadTip"></div>
+  </div>
+
+  <div id="chaptersModal" class="overlay">
+    <div class="card"><h2>Chapters</h2><div id="chapterList"></div><div class="row" style="justify-content:flex-end;"><button class="miniBtn gold" id="closeChaptersBtn">Close</button></div></div>
+  </div>
+
+  <div id="pauseMenu" class="overlay">
+    <div class="card" style="text-align:center;">
+      <h2>Paused</h2>
+      <div style="display:flex;flex-direction:column;gap:8px;align-items:center;">
+        <button class="btn primary" id="resumeBtn">Resume</button>
+        <button class="btn" id="journalBtn">Inventory & Evidence</button>
+        <button class="btn" id="savesBtn">Save / Load Slots</button>
+        <button class="btn" id="pauseSettingsBtn">Settings</button>
+        <button class="btn" id="backMenuBtn">Main Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="journalModal" class="overlay">
+    <div class="card"><h2>Inventory & Evidence Journal</h2><div id="journalList" class="sub"></div><div class="row" style="justify-content:flex-end;"><button class="miniBtn gold" id="closeJournalBtn">Close</button></div></div>
+  </div>
+
+  <div id="savesModal" class="overlay">
+    <div class="card"><h2>Save Slots</h2><div id="saveSlotList"></div><div class="row" style="justify-content:flex-end;"><button class="miniBtn gold" id="closeSavesBtn">Close</button></div></div>
+  </div>
+
+  <div id="settingsModal" class="overlay">
+    <div class="card">
+      <h2>Settings</h2>
+      <div class="row"><span>Graphics Quality</span>
+        <span>
+          <button class="miniBtn" data-gfx="low">Low</button>
+          <button class="miniBtn" data-gfx="medium">Medium</button>
+          <button class="miniBtn" data-gfx="high">High</button>
+        </span>
+      </div>
+      <div class="row"><span>Master Volume</span><input type="range" id="volMaster" min="0" max="1" step="0.05" value="1"></div>
+      <div class="row"><span>Music Volume</span><input type="range" id="volMusic" min="0" max="1" step="0.05" value="0.55"></div>
+      <div class="row"><span>SFX Volume</span><input type="range" id="volSfx" min="0" max="1" step="0.05" value="0.9"></div>
+      <div class="row"><span>Ambient Volume</span><input type="range" id="volAmb" min="0" max="1" step="0.05" value="0.72"></div>
+      <div class="row"><span>Camera Sensitivity</span><input type="range" id="camSens" min="0.5" max="3" step="0.1" value="1.5"></div>
+      <div class="row" style="justify-content:flex-end;"><button class="miniBtn gold" id="closeSettingsBtn">Close</button></div>
+    </div>
+  </div>
+
+  <div id="puzzleModal" class="overlay">
+    <div class="card">
+      <h2 id="puzTitle">Puzzle</h2>
+      <div class="sub" id="puzPrompt" style="margin-bottom:10px;"></div>
+      <div id="puzBody"></div>
+      <div class="sub" id="puzHint" style="color:#8cd8ff;margin-top:8px;"></div>
+      <div class="row" style="margin-top:12px;">
+        <button class="miniBtn" id="puzHintBtn">Hint</button>
+        <button class="miniBtn gold" id="closePuzBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="completionScreen" class="overlay" style="z-index:38;">
+    <h1>THE LAST ECHO</h1>
+    <h2 id="compTitle">Story Completed</h2>
+    <div class="card" id="compStats" style="text-align:center;"></div>
+    <button class="btn primary" id="compMenuBtn">Return to Main Menu</button>
+  </div>
+
+  <div id="hud">
+    <div id="topLeft">
+      <div id="missionBox"><div id="chapBadge"></div><div id="missionTitle"></div><div id="missionObj"></div></div>
+      <div id="statusBar"><span id="stateBadge">IDLE</span><div id="staminaTrack"><div id="staminaFill"></div></div><span id="itemBadge">🎒 <span id="itemCount">0</span></span><span id="puzBadge">🧩 <span id="puzCount">0</span>/14</span></div>
+    </div>
+    <div id="topRight">
+      <button class="miniBtn" id="hudJournalBtn">Items</button>
+      <button class="miniBtn" id="pauseBtn">Pause</button>
+    </div>
+    <div id="lookZone"></div>
+    <div id="joystick"><div id="knob"></div></div>
+    <div id="actions">
+      <button class="actBtn" id="interactBtn">Interact</button>
+      <div class="actRow">
+        <button class="actBtn" id="lightBtn">Torch</button>
+        <button class="actBtn" id="runBtn">Run</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="dialoguePanel">
+    <div id="speaker"></div>
+    <div id="dlgText"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;">
+      <button class="miniBtn" id="skipBtn">Skip</button>
+      <button class="miniBtn gold" id="nextBtn">Continue</button>
+    </div>
+  </div>
+
+  <div id="cutsceneBar">
+    <div id="cutSpeaker"></div>
+    <div id="cutText"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;">
+      <button class="miniBtn" id="cutSkipBtn">Skip</button>
+      <button class="miniBtn gold" id="cutNextBtn">Next</button>
+    </div>
+  </div>
+
+  <script type="module">
+    import { EventBus } from './scripts/core/event_bus.js';
+    import { I18n } from './scripts/core/i18n.js';
+    import { GraphicsConfig } from './scripts/core/graphics_config.js';
+    import { SceneManager } from './scripts/core/scene_manager.js';
+    import { GameManager, GameState } from './scripts/core/game_manager.js';
+    import { ShadowCharacter } from './scripts/player/shadow_character.js';
+    import { ShadowCameraController } from './scripts/player/shadow_camera.js';
+    import { ShadowFlashlight } from './scripts/player/flashlight.js';
+    import { PlayerManager } from './scripts/player/player_manager.js';
+    import { InteractionManager } from './scripts/systems/interaction_manager.js';
+    import { DialogueManager } from './scripts/systems/dialogue_manager.js';
+    import { MissionManager } from './scripts/systems/mission_manager.js';
+    import { InventoryManager } from './scripts/systems/inventory_manager.js';
+    import { PuzzleManager } from './scripts/systems/puzzle_manager.js';
+    import { CutsceneManager } from './scripts/systems/cutscene_manager.js';
+    import { SaveManager } from './scripts/save/save_manager.js';
+    import { AudioManager } from './scripts/audio/audio_manager.js';
+    import { UIManager } from './scripts/ui/ui_manager.js';
+    import { CHAPTER_META, DIALOGUES } from './scripts/systems/story_data.js';
+    import { mountChapter3D } from './scenes/chapter_builder.js';
+
+    const bus = new EventBus();
+    const i18n = new I18n('en');
+    const graphicsConfig = new GraphicsConfig('medium');
+    const sceneManager = new SceneManager(bus);
+    const shadowCharacter = new ShadowCharacter(bus);
+    const cameraController = new ShadowCameraController();
+    const flashlight = new ShadowFlashlight(bus);
+    const interactionManager = new InteractionManager(bus, { maxDistance: 3.6 });
+    const playerManager = new PlayerManager(bus, { character: shadowCharacter, cameraController, interactionManager });
+    const dialogueManager = new DialogueManager(bus, i18n);
+    const campaign = await fetch('./data/SHADOW_CAMPAIGN_25_MISSIONS.json').then(r => r.json()).catch(() => null);
+    const itemsData = await fetch('./data/SHADOW_STORY_ITEMS_AND_CLUES.json').then(r => r.json()).catch(() => null);
+    const puzzlesData = await fetch('./data/SHADOW_STORY_PUZZLES.json').then(r => r.json()).catch(() => null);
+    const missionManager = new MissionManager(bus, campaign);
+    const inventoryManager = new InventoryManager(bus, itemsData);
+    const puzzleManager = new PuzzleManager(bus, puzzlesData);
+    const cutsceneManager = new CutsceneManager(bus);
+    const saveManager = new SaveManager();
+    const audioManager = new AudioManager();
+    const ui = new UIManager(i18n);
+    const gameManager = new GameManager({
+      eventBus: bus, i18n, sceneManager, playerManager, dialogueManager,
+      missionManager, inventoryManager, puzzleManager, cutsceneManager,
+      saveManager, audioManager, graphicsConfig, flashlight,
+    });
+
+    const el = (id) => document.getElementById(id);
+    ui.bind({
+      mainMenu: el('mainMenu'), hud: el('hud'),
+      missionTitle: el('missionTitle'), missionObj: el('missionObj'),
+      interactBtn: el('interactBtn'), runBtn: el('runBtn'),
+      stateBadge: el('stateBadge'), staminaFill: el('staminaFill'), itemCount: el('itemCount'),
+      dialoguePanel: el('dialoguePanel'), dialogueSpeaker: el('speaker'), dialogueText: el('dlgText'),
+      toast: el('toast'),
+    });
+
+    let activeRenderer = null;
+    let activeChapterMeta = CHAPTER_META[0];
+    const showOverlay = (id, on) => { el(id).style.display = on ? 'flex' : 'none'; };
+
+    const applyColorGrade = (meta) => {
+      el('viewport').style.filter = meta.gradeFilter || 'none';
+      el('gradeTint').style.background = meta.tintOverlay || 'transparent';
+    };
+
+    const loadChapter = async (sceneName, { playIntro = true } = {}) => {
+      const meta = CHAPTER_META.find(c => c.scene === sceneName) || CHAPTER_META[0];
+      activeChapterMeta = meta;
+      gameManager.currentChapter = meta.index;
+      showOverlay('mainMenu', false);
+      showOverlay('chaptersModal', false);
+      showOverlay('loadingScreen', true);
+      el('loadTitle').textContent = i18n.pick(meta.titleEn, meta.titleHi);
+      el('loadTip').textContent = i18n.pick('Preparing PBR lighting, atmosphere & audio...', 'लाइटिंग, वातावरण और ध्वनि तैयार हो रही है...');
+      el('loadingFill').style.width = '40%';
+      el('chapBadge').textContent = i18n.pick(meta.titleEn, meta.titleHi);
+      applyColorGrade(meta);
+
+      if (activeRenderer) { activeRenderer.dispose(); activeRenderer = null; }
+      playerManager.position = { x: 0, y: 0, z: 12 };
+      playerManager.yaw = Math.PI;
+      playerManager.cameraYaw = Math.PI;
+      cameraController.snapToTarget(playerManager.position, playerManager.cameraYaw, playerManager.cameraPitch);
+
+      sceneManager.loadScene(meta.scene);
+      audioManager.setBiome(meta.biome);
+      el('loadingFill').style.width = '80%';
+
+      activeRenderer = await mountChapter3D(el('viewport'), meta.scene, {
+        playerManager, graphicsConfig, flashlight,
+        onFallback: () => ui.showToast('3D engine unavailable — story & controls remain active.'),
+      });
+      el('loadingFill').style.width = '100%';
+      setTimeout(() => {
+        showOverlay('loadingScreen', false);
+        el('hud').style.display = 'block';
+        gameManager.setState(GameState.PLAYING);
+        saveManager.saveToSlot(0, gameManager.captureSnapshot(0, true));
+        if (playIntro) cutsceneManager.play(`intro_ch0${meta.index}`);
+      }, 220);
+    };
+
+    // Puzzle UI Renderer
+    let seqDraft = [];
+    const renderPuzzleModal = (p) => {
+      el('puzTitle').textContent = i18n.pick(p.titleEn, p.titleHi);
+      el('puzPrompt').textContent = i18n.pick(p.promptEn, p.promptHi);
+      el('puzHint').textContent = '';
+      const body = el('puzBody');
+      body.innerHTML = '';
+      seqDraft = [];
+
+      if (p.kind === 'evidence') {
+        const req = p.requiredItemId;
+        const item = inventoryManager.catalog.get(req);
+        const has = inventoryManager.hasItem(req);
+        body.innerHTML = `<div class="chip">${has ? '✓' : '✗'} ${item ? i18n.pick(item.titleEn, item.titleHi) : req}</div>`;
+        const btn = document.createElement('button');
+        btn.className = 'btn primary'; btn.style.marginTop = '10px';
+        btn.textContent = has ? i18n.pick('Use Evidence & Solve', 'साक्ष्य उपयोग करें') : i18n.pick('Missing Required Evidence', 'आवश्यक साक्ष्य खोजें');
+        btn.onclick = () => {
+          const r = puzzleManager.attemptSolve(p.puzzleId, null, { inventoryManager });
+          if (r.success) onPuzzleSolved(p); else ui.showToast(i18n.pick('Collect the required item first.', 'पहले आवश्यक वस्तु खोजें।'));
+        };
+        body.appendChild(btn);
+      } else if (p.kind === 'symbol') {
+        (p.options || []).forEach((label, idx) => {
+          const b = document.createElement('button');
+          b.className = 'miniBtn'; b.style.margin = '4px';
+          b.textContent = label;
+          b.onclick = () => {
+            const r = puzzleManager.attemptSolve(p.puzzleId, idx, { inventoryManager });
+            if (r.success) onPuzzleSolved(p); else ui.showToast(i18n.pick('Incorrect symbol — try again.', 'गलत प्रतीक — फिर प्रयास करें।'));
+          };
+          body.appendChild(b);
+        });
+      } else if (p.kind === 'sequence') {
+        const seqOut = document.createElement('div');
+        seqOut.className = 'sub'; seqOut.style.marginBottom = '6px'; seqOut.textContent = 'Sequence: []';
+        body.appendChild(seqOut);
+        (p.symbols || []).forEach((label, idx) => {
+          const b = document.createElement('button');
+          b.className = 'miniBtn'; b.style.margin = '4px'; b.textContent = label;
+          b.onclick = () => {
+            seqDraft.push(idx);
+            seqOut.textContent = `Sequence: [${seqDraft.map(i => p.symbols[i]).join(' → ')}]`;
+            if (seqDraft.length === p.solution.length) {
+              const r = puzzleManager.attemptSolve(p.puzzleId, seqDraft, { inventoryManager });
+              if (r.success) onPuzzleSolved(p);
+              else { seqDraft = []; seqOut.textContent = 'Sequence: []'; ui.showToast(i18n.pick('Wrong order — reset.', 'गलत क्रम — पुनः प्रयास करें।')); }
+            }
+          };
+          body.appendChild(b);
+        });
+      }
+      el('puzHintBtn').onclick = () => { el('puzHint').textContent = i18n.pick(p.hintEn, p.hintHi); };
+      showOverlay('puzzleModal', true);
+      gameManager.setState(GameState.PUZZLE);
+    };
+
+    const onPuzzleSolved = (p) => {
+      audioManager.playPuzzleSolved();
+      showOverlay('puzzleModal', false);
+      gameManager.setState(GameState.PLAYING);
+      ui.showToast(i18n.pick(`Solved: ${p.titleEn}`, `हल हुआ: ${p.titleHi}`));
+      if (p.linkedMissionId) {
+        missionManager.advanceObjective('SolvePuzzle', p.puzzleId, 1);
+      }
+      saveManager.saveToSlot(0, gameManager.captureSnapshot(0, true));
+      // Trigger single finalized cinematic ending on Chapter 5 Last Mechanism!
+      if (p.puzzleId === 'puz_ch05_last_mechanism') {
+        missionManager.isStoryCompleted = true;
+        cutsceneManager.play('final_cinematic_ending', { force: true });
+      }
+    };
+
+    // Event Bus Wiring
+    bus.on('interaction:focusChanged', (t) => ui.showInteractPrompt(t));
+    bus.on('clue:discovered', ({ target }) => {
+      audioManager.playPickupChime();
+      ui.showToast(i18n.pick(`Collected: ${target.titleEn}`, `प्राप्त: ${target.titleHi}`));
+      missionManager.advanceObjective('CollectEvidence', target.itemId, 1);
+      missionManager.advanceObjective('DiscoverHiddenClue', target.itemId, 1);
+    });
+    bus.on('interaction:executed', (target) => {
+      if (target.type === 'npc' && target.dialogueId && DIALOGUES[target.dialogueId]) {
+        gameManager.setState(GameState.DIALOGUE);
+        audioManager.setAmbientDuck(0.45);
+        dialogueManager.startDialogue(DIALOGUES[target.dialogueId]);
+      } else if (target.type === 'puzzle' && target.puzzleId) {
+        const p = puzzleManager.openPuzzle(target.puzzleId);
+        if (p) renderPuzzleModal(p);
+      } else if (target.type === 'cutscene' && target.cutsceneId) {
+        cutsceneManager.play(target.cutsceneId, { force: true });
+      } else if (target.type === 'bell') {
+        audioManager.playBellChime();
+        ui.showToast(i18n.pick('The midnight bell echoes across Kaalvan...', 'आधी रात की घंटी काल्वन में गूँज उठी...'));
+        missionManager.advanceObjective('CompleteChapterObjective', 'ch01_bell_rung', 1);
+      } else if (target.type === 'portal' && target.targetScene) {
+        audioManager.playDoorSound();
+        loadChapter(target.targetScene, { playIntro: true });
+      }
+    });
+    bus.on('dialogue:line', ({ line }) => ui.showDialogue(line));
+    bus.on('dialogue:ended', ({ dialogue }) => {
+      ui.showDialogue(null); audioManager.setAmbientDuck(1); gameManager.setState(GameState.PLAYING);
+      missionManager.advanceObjective('TalkToNPC', dialogue.id, 1);
+    });
+    bus.on('cutscene:started', () => {
+      el('cutsceneLetterboxTop').style.display = 'block';
+      el('cutsceneLetterboxBot').style.display = 'block';
+      el('cutsceneBar').style.display = 'block';
+      gameManager.setState(GameState.CUTSCENE);
+      audioManager.setAmbientDuck(0.5);
+    });
+    bus.on('cutscene:line', ({ line }) => {
+      if (!line) return;
+      el('cutSpeaker').textContent = i18n.pick(line.speakerEn, line.speakerHi);
+      el('cutText').textContent = i18n.pick(line.en, line.hi);
+    });
+    bus.on('cutscene:ended', ({ cutscene }) => {
+      el('cutsceneLetterboxTop').style.display = 'none';
+      el('cutsceneLetterboxBot').style.display = 'none';
+      el('cutsceneBar').style.display = 'none';
+      audioManager.setAmbientDuck(1);
+      if (cutscene.isFinalEnding) {
+        missionManager.isStoryCompleted = true;
+        saveManager.saveToSlot(0, gameManager.captureSnapshot(0, true));
+        gameManager.setState(GameState.COMPLETED);
+        el('compStats').innerHTML = `
+          <div>${i18n.pick('Single Finalized Cinematic Ending Reached', 'अंतिम सिनेमैटिक समापन पूर्ण')}</div>
+          <div style="margin-top:8px;">
+            <span class="chip">Chapters: 5/5</span>
+            <span class="chip">Items: ${inventoryManager.slots.length}/9</span>
+            <span class="chip">Puzzles: ${puzzleManager.solvedIds.size}/14</span>
+            <span class="chip">Time: ${Math.round(gameManager.playTimeSeconds)}s</span>
+          </div>`;
+        showOverlay('completionScreen', true);
+      } else {
+        gameManager.setState(GameState.PLAYING);
+      }
+    });
+    bus.on('mission:activated', ({ mission, progress }) => ui.updateMission(mission, progress));
+    bus.on('mission:objectiveUpdated', ({ mission, progress }) => ui.updateMission(mission, progress || missionManager.getActiveProgress()));
+
+    // UI Buttons
+    el('playBtn').onclick = () => { audioManager.playUiTick(); interactionManager.reset(); gameManager.startNewGame(); loadChapter('KaalvanVillage', { playIntro: true }); };
+    el('continueBtn').onclick = () => {
+      const r = gameManager.continueGame(0);
+      if (r.success) loadChapter(r.data.player?.sceneName || 'KaalvanVillage', { playIntro: false });
+      else ui.showToast(i18n.pick('No saved game found.', 'कोई सहेजा गया खेल नहीं मिला।'));
+    };
+    el('chaptersBtn').onclick = () => {
+      const box = el('chapterList'); box.innerHTML = '';
+      CHAPTER_META.forEach(c => {
+        const b = document.createElement('button'); b.className = 'btn'; b.style.width = '100%'; b.style.margin = '4px 0';
+        b.textContent = i18n.pick(c.titleEn, c.titleHi);
+        b.onclick = () => loadChapter(c.scene, { playIntro: true });
+        box.appendChild(b);
+      });
+      showOverlay('chaptersModal', true);
+    };
+    el('closeChaptersBtn').onclick = () => showOverlay('chaptersModal', false);
+    el('langBtn').onclick = () => { i18n.toggleLanguage(); el('langBtn').textContent = i18n.t('language'); };
+    el('settingsBtn').onclick = el('pauseSettingsBtn').onclick = () => showOverlay('settingsModal', true);
+    el('closeSettingsBtn').onclick = () => showOverlay('settingsModal', false);
+    document.querySelectorAll('[data-gfx]').forEach(btn => {
+      btn.onclick = () => {
+        graphicsConfig.setPreset(btn.dataset.gfx);
+        ui.showToast(`Graphics: ${btn.dataset.gfx.toUpperCase()}`);
+        if (activeRenderer && gameManager.state === GameState.PAUSED) loadChapter(activeChapterMeta.scene, { playIntro: false });
+      };
+    });
+    el('volMaster').oninput = (e) => audioManager.setVolumes({ master: Number(e.target.value) });
+    el('volMusic').oninput = (e) => audioManager.setVolumes({ music: Number(e.target.value) });
+    el('volSfx').oninput = (e) => audioManager.setVolumes({ sfx: Number(e.target.value) });
+    el('volAmb').oninput = (e) => audioManager.setVolumes({ ambient: Number(e.target.value) });
+    el('camSens').oninput = (e) => { playerManager.cameraSensitivity = Number(e.target.value); };
+
+    const openJournal = () => {
+      const box = el('journalList');
+      if (!inventoryManager.slots.length) {
+        box.textContent = i18n.pick('No items collected yet.', 'अभी तक कोई वस्तु एकत्र नहीं हुई।');
+      } else {
+        box.innerHTML = inventoryManager.slots.map(s => {
+          const d = inventoryManager.catalog.get(s.itemId);
+          return `<div class="chip">${d ? i18n.pick(d.titleEn, d.titleHi) : s.itemId} ×${s.quantity}</div>`;
+        }).join('');
+      }
+      showOverlay('journalModal', true);
+    };
+    el('journalBtn').onclick = el('hudJournalBtn').onclick = openJournal;
+    el('closeJournalBtn').onclick = () => showOverlay('journalModal', false);
+
+    el('savesBtn').onclick = () => {
+      const box = el('saveSlotList'); box.innerHTML = '';
+      for (let slot = 1; slot <= 3; slot++) {
+        const res = saveManager.loadFromSlot(slot);
+        const row = document.createElement('div'); row.className = 'row';
+        row.innerHTML = `<span>Slot ${slot}: ${res.success ? `Ch ${res.data.currentChapterIndex}` : 'Empty'}</span>`;
+        const btns = document.createElement('span');
+        const sb = document.createElement('button'); sb.className = 'miniBtn gold'; sb.textContent = 'Save';
+        sb.onclick = () => { saveManager.saveToSlot(slot, gameManager.captureSnapshot(slot, false)); ui.showToast(`Saved Slot ${slot}`); showOverlay('savesModal', false); };
+        const lb = document.createElement('button'); lb.className = 'miniBtn'; lb.textContent = 'Load'; lb.style.marginLeft = '4px';
+        lb.onclick = () => { const r = gameManager.continueGame(slot); if (r.success) { showOverlay('savesModal', false); showOverlay('pauseMenu', false); loadChapter(r.data.player?.sceneName || 'KaalvanVillage', { playIntro: false }); } };
+        btns.append(sb, lb); row.appendChild(btns); box.appendChild(row);
+      }
+      showOverlay('savesModal', true);
+    };
+    el('closeSavesBtn').onclick = () => showOverlay('savesModal', false);
+
+    el('pauseBtn').onclick = () => { gameManager.setState(GameState.PAUSED); showOverlay('pauseMenu', true); };
+    el('resumeBtn').onclick = () => { showOverlay('pauseMenu', false); gameManager.setState(GameState.PLAYING); };
+    el('backMenuBtn').onclick = el('compMenuBtn').onclick = () => {
+      showOverlay('pauseMenu', false); showOverlay('completionScreen', false); el('hud').style.display = 'none';
+      if (activeRenderer) { activeRenderer.dispose(); activeRenderer = null; }
+      gameManager.setState(GameState.MAIN_MENU); showOverlay('mainMenu', true);
+    };
+    el('closePuzBtn').onclick = () => { puzzleManager.closePuzzle(); showOverlay('puzzleModal', false); gameManager.setState(GameState.PLAYING); };
+    el('interactBtn').onclick = () => playerManager.interact({ inventoryManager });
+    el('nextBtn').onclick = () => dialogueManager.advance();
+    el('skipBtn').onclick = () => dialogueManager.skip();
+    el('cutNextBtn').onclick = () => cutsceneManager.advance();
+    el('cutSkipBtn').onclick = () => cutsceneManager.skip();
+    el('lightBtn').onclick = () => { const on = flashlight.toggle(); el('lightBtn').classList.toggle('active', on); audioManager.playUiTick(); };
+
+    const runBtn = el('runBtn');
+    const setRun = (v) => { playerManager.setSprintHeld(v); ui.updateRunButton(v); };
+    runBtn.onpointerdown = (e) => { e.preventDefault(); setRun(true); };
+    runBtn.onpointerup = runBtn.onpointercancel = runBtn.onpointerleave = () => setRun(false);
+
+    // Virtual Joystick & Look Swipe (independent multi-touch pointerIds)
+    let joyId = null;
+    const joy = el('joystick'), knob = el('knob');
+    const updateJoy = (e) => {
+      const r = joy.getBoundingClientRect();
+      const max = r.width * 0.34;
+      const dx = e.clientX - (r.left + r.width / 2);
+      const dy = e.clientY - (r.top + r.height / 2);
+      const dist = Math.hypot(dx, dy);
+      const k = dist > max ? max / dist : 1;
+      knob.style.transform = `translate(${dx * k}px, ${dy * k}px)`;
+      playerManager.setMoveInput((dx * k) / max, -(dy * k) / max);
+    };
+    joy.onpointerdown = (e) => { if (joyId === null) { joyId = e.pointerId; joy.setPointerCapture(e.pointerId); updateJoy(e); } };
+    joy.onpointermove = (e) => { if (e.pointerId === joyId) updateJoy(e); };
+    const endJoy = (e) => { if (e.pointerId === joyId) { joyId = null; knob.style.transform = 'translate(0px,0px)'; playerManager.setMoveInput(0, 0); } };
+    joy.onpointerup = joy.onpointercancel = endJoy;
+
+    let lookId = null, lx = 0, ly = 0;
+    const lookZone = el('lookZone');
+    lookZone.onpointerdown = (e) => { if (lookId === null) { lookId = e.pointerId; lx = e.clientX; ly = e.clientY; } };
+    lookZone.onpointermove = (e) => { if (e.pointerId === lookId) { playerManager.addLookDelta(e.clientX - lx, e.clientY - ly); lx = e.clientX; ly = e.clientY; } };
+    lookZone.onpointerup = lookZone.onpointercancel = (e) => { if (e.pointerId === lookId) lookId = null; };
+
+    const keys = new Set();
+    window.addEventListener('keydown', (e) => {
+      keys.add(e.code);
+      if (e.code === 'KeyE' || e.code === 'Space') playerManager.interact({ inventoryManager });
+      if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') setRun(true);
+      if (e.code === 'KeyF') { const on = flashlight.toggle(); el('lightBtn').classList.toggle('active', on); }
+      if (e.code === 'KeyI') openJournal();
+      if (e.code === 'KeyL') i18n.toggleLanguage();
+      if (e.code === 'Escape' || e.code === 'KeyP') {
+        if (gameManager.state === GameState.PLAYING) { gameManager.setState(GameState.PAUSED); showOverlay('pauseMenu', true); }
+        else if (gameManager.state === GameState.PAUSED) { showOverlay('pauseMenu', false); gameManager.setState(GameState.PLAYING); }
+      }
+    });
+    window.addEventListener('keyup', (e) => {
+      keys.delete(e.code);
+      if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') setRun(false);
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) { playerManager.clearInputs(); ui.updateRunButton(false); saveManager.tryAutosave(gameManager.captureSnapshot(0, true)); }
+    });
+
+    gameManager.init();
+    let prev = performance.now();
+    function loop(now) {
+      const dt = Math.min(0.05, (now - prev) / 1000);
+      prev = now;
+      if (joyId === null && gameManager.state === GameState.PLAYING) {
+        const kx = (keys.has('KeyD') || keys.has('ArrowRight') ? 1 : 0) - (keys.has('KeyA') || keys.has('ArrowLeft') ? 1 : 0);
+        const ky = (keys.has('KeyW') || keys.has('ArrowUp') ? 1 : 0) - (keys.has('KeyS') || keys.has('ArrowDown') ? 1 : 0);
+        playerManager.setMoveInput(kx, ky);
+      }
+      playerManager.step(dt);
+      flashlight.update(dt, activeChapterMeta.index === 2 || activeChapterMeta.index === 3);
+      if (gameManager.state === GameState.PLAYING) {
+        audioManager.updateFootsteps(dt, playerManager.speed, activeChapterMeta.footstepSurface);
+      }
+      gameManager.tick(dt);
+      ui.updatePlayerHud({
+        state: playerManager.characterState,
+        staminaRatio: playerManager.stamina / playerManager.maxStamina,
+        itemCount: inventoryManager.slots.length,
+      });
+      el('puzCount').textContent = `${puzzleManager.solvedIds.size}`;
+      activeRenderer?.update(dt);
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+{
+  "gameTitle": "SHADOW: THE LAST ECHO",
+  "schemaVersion": 1,
+  "assetStatusNote": "ALL entries below are PLACEHOLDER blueprints only. No .wav/.ogg/.mp3 files exist yet.",
+  "categories": [
+    "BackgroundMusic",
+    "EnvironmentalAmbience",
+    "Footsteps",
+    "PlayerSounds",
+    "NPCDialogue",
+    "Interactions",
+    "PuzzleSounds",
+    "HorrorAtmosphere",
+    "CinematicAudio",
+    "UISounds"
+  ],
+  "biomes": {
+    "KaalvanVillage": [
+      {
+        "cueId": "amb_village_wind",
+        "category": "EnvironmentalAmbience",
+        "status": "PLACEHOLDER_ASSET_MISSING"
+      },
+      {
+        "cueId": "amb_village_atmosphere",
+        "category": "EnvironmentalAmbience",
+        "status": "PLACEHOLDER_ASSET_MISSING"
+      },
+      {
+        "cueId": "amb_village_distant_bell",
+        "category": "HorrorAtmosphere",
+        "status": "PLACEHOLDER_ASSET_MISSING"
+      },
+      {
+        "cueId": "amb_village_night",
+        "category": "EnvironmentalAmbience",
+        "status": "PLACEHOLDER_ASSET_MISSING"
+      }
+    ],
+    "WhisperingForest": [
+      {
+        "cueId": "amb_forest_wind_trees",
+        "category": "EnvironmentalAmbience",
+        "status": "PLACEHOLDER_ASSET_MISSING"
+      },
+      {
+        "cueId": "amb_forest_leaves",
+        "category": "EnvironmentalAmbience",
+        "status": "PLACEHOLDER_ASSET_MISSING"
+      },
+      {
+        "cueId": "amb_forest_distant_animal",
+        "category": "EnvironmentalAmbience",
+        "status": "PLACEHOLDER_ASSET_MISSING"
+      },
+      {
+        "cueId": "amb_forest_mysterious",
+        "category": "HorrorAtmosphere",
+        "status": "PLACEHOLDER_ASSET_MISSING"
+      }
+    ],
+    "ForgottenMansion": [
+      {
+        "cueId": "amb_mansion_indoor",
+        "category": "EnvironmentalAmbience",
+        "status": "PLACEHOLDER_ASSET_MISSING"
+      },
+      {
+        "cueId": "amb_mansion_wood_creak",
+        "category": "HorrorAtmosphere",
+        "status": "PLACEHOLDER_ASSET_MISSING"
+      },
+      {
+        "cueId": "sfx_mansion_door",
+        "category": "Interactions",
+        "status": "PLACEHOLDER_ASSET_MISSING"
+      },
+      {
+        "cueId": "amb_mansion_atmosphere",
+        "category": "HorrorAtmosphere",
+        "status": "PLACEHOLDER_ASSET_MISSING"
+      }
+    ],
+    "AncientTemple": [
+      {
+        "cueId": "amb_temple_base",
+        "category": "EnvironmentalAmbience",
+        "status": "PLACEHOLDER_ASSET_MISSING"
+      },
+      {
+        "cueId": "sfx_temple_bell",
+        "category": "EnvironmentalAmbience",
+        "status": "PLACEHOLDER_ASSET_MISSING"
+      },
+      {
+        "cueId": "sfx_temple_stone_mechanism",
+        "category": "PuzzleSounds",
+        "status": "PLACEHOLDER_ASSET_MISSING"
+      },
+      {
+        "cueId": "amb_temple_ancient",
+        "category": "HorrorAtmosphere",
+        "status": "PLACEHOLDER_ASSET_MISSING"
+      }
+    ],
+    "EchoChamber": [
+      {
+        "cueId": "amb_echo_spatial",
+        "category": "EnvironmentalAmbience",
+        "status": "PLACEHOLDER_ASSET_MISSING"
+      },
+      {
+        "cueId": "sfx_echo_memory",
+        "category": "CinematicAudio",
+        "status": "PLACEHOLDER_ASSET_MISSING"
+      },
+      {
+        "cueId": "sfx_echo_supernatural_transition",
+        "category": "HorrorAtmosphere",
+        "status": "PLACEHOLDER_ASSET_MISSING"
+      },
+      {
+        "cueId": "cin_final_last_echo",
+        "category": "CinematicAudio",
+        "status": "PLACEHOLDER_ASSET_MISSING"
+      }
+    ]
+  },
+  "sharedCues": [
+    {
+      "cueId": "sfx_mission_activated",
+      "category": "UISounds",
+      "status": "PLACEHOLDER_ASSET_MISSING"
+    },
+    {
+      "cueId": "sfx_mission_completed",
+      "category": "CinematicAudio",
+      "status": "PLACEHOLDER_ASSET_MISSING"
+    },
+    {
+      "cueId": "sfx_footstep_default",
+      "category": "Footsteps",
+      "status": "PLACEHOLDER_ASSET_MISSING"
+    },
+    {
+      "cueId": "sfx_footstep_wood",
+      "category": "Footsteps",
+      "status": "PLACEHOLDER_ASSET_MISSING"
+    },
+    {
+      "cueId": "sfx_footstep_stone",
+      "category": "Footsteps",
+      "status": "PLACEHOLDER_ASSET_MISSING"
+    }
+  ]
+}

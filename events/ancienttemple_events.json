@@ -1,0 +1,28 @@
+{
+  "layout": "AncientTemple",
+  "chapterIndex": 4,
+  "title": "Chapter 4 \u2014 The Ancient Temple",
+  "version": 1,
+  "events": [
+    {
+      "id": "evt_ch04_load",
+      "trigger": "onSceneStart",
+      "action": "ChapterBuilder.mount('AncientTemple') + AudioManager.setBiome('AncientTemple') + CutsceneManager.play('intro_ch04')"
+    },
+    {
+      "id": "evt_ch04_tick",
+      "trigger": "onFrame",
+      "action": "PlayerManager.step(dt) + Flashlight.update(dt) + Particles.update(dt) + AudioManager.updateFootsteps()"
+    },
+    {
+      "id": "evt_ch04_interact",
+      "trigger": "onInteractPressed",
+      "action": "InteractionManager.execute() -> Dialogue / Puzzle / Pickup / Portal"
+    },
+    {
+      "id": "evt_ch04_autosave",
+      "trigger": "onChapterCheckpoint",
+      "action": "SaveManager.saveToSlot(0, GameManager.captureSnapshot(0, true))"
+    }
+  ]
+}

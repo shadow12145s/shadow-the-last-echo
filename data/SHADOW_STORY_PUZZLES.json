@@ -1,0 +1,188 @@
+{
+  "gameTitle": "SHADOW: THE LAST ECHO",
+  "schemaVersion": 1,
+  "puzzles": [
+    {
+      "puzzleId": "puz_ch01_locked_room",
+      "chapterIndex": 1,
+      "type": "EvidenceBased",
+      "titleEn": "Locked Room Mystery",
+      "titleHi": "बंद कमरे का रहस्य",
+      "linkedMissionId": "ch01_m03_the_locked_room",
+      "requiredEvidenceIds": [
+        "ev_rusty_house_key"
+      ]
+    },
+    {
+      "puzzleId": "puz_ch01_photograph",
+      "chapterIndex": 1,
+      "type": "EnvironmentalObservation",
+      "titleEn": "Photograph Investigation",
+      "titleHi": "तस्वीर की जांच",
+      "linkedMissionId": "ch01_m04_the_photograph",
+      "requiredEvidenceIds": [
+        "ev_old_family_photo"
+      ]
+    },
+    {
+      "puzzleId": "puz_ch02_broken_markers",
+      "chapterIndex": 2,
+      "type": "HiddenClue",
+      "titleEn": "Broken Markers",
+      "titleHi": "टूटे हुए चिह्न",
+      "linkedMissionId": "ch02_m02_broken_markers",
+      "requiredEvidenceIds": [
+        "ev_broken_trail_marker"
+      ]
+    },
+    {
+      "puzzleId": "puz_forest_echo_path",
+      "chapterIndex": 2,
+      "type": "Sequence",
+      "titleEn": "Hidden Forest Path",
+      "titleHi": "छिपा जंगल मार्ग",
+      "linkedMissionId": "ch02_m03_the_lost_path",
+      "tokens": [
+        "North",
+        "East",
+        "Bell",
+        "River"
+      ]
+    },
+    {
+      "puzzleId": "puz_ch02_stone_symbol",
+      "chapterIndex": 2,
+      "type": "SymbolMatching",
+      "titleEn": "Ancient Stone Symbol Discovery",
+      "titleHi": "प्राचीन पत्थर प्रतीक खोज",
+      "linkedMissionId": "ch02_m05_the_watcher",
+      "tokens": [
+        "Echo",
+        "Eye",
+        "Moon"
+      ]
+    },
+    {
+      "puzzleId": "puz_ch03_hidden_basement",
+      "chapterIndex": 3,
+      "type": "AncientMechanism",
+      "titleEn": "Hidden Basement Mechanism",
+      "titleHi": "छिपा तहखाना यंत्र",
+      "linkedMissionId": "ch03_m03_the_hidden_basement",
+      "tokens": [
+        "LeverA",
+        "Lamp",
+        "LeverC"
+      ]
+    },
+    {
+      "puzzleId": "puz_mansion_memory_lock",
+      "chapterIndex": 3,
+      "type": "ObjectArrangement",
+      "titleEn": "Memory Puzzle",
+      "titleHi": "स्मृति पहेली",
+      "linkedMissionId": "ch03_m04_the_memory_puzzle",
+      "requiredEvidenceIds": [
+        "ev_fathers_diary"
+      ],
+      "tokens": [
+        "Photo",
+        "Watch",
+        "Letter"
+      ]
+    },
+    {
+      "puzzleId": "puz_ch03_fathers_recording",
+      "chapterIndex": 3,
+      "type": "EvidenceBased",
+      "titleEn": "Father's Recording Investigation",
+      "titleHi": "पिता की रिकॉर्डिंग जांच",
+      "linkedMissionId": "ch03_m05_the_last_recording",
+      "requiredEvidenceIds": [
+        "ev_tape_recording_01"
+      ]
+    },
+    {
+      "puzzleId": "puz_ch04_symbol_alignment",
+      "chapterIndex": 4,
+      "type": "SymbolMatching",
+      "titleEn": "Ancient Symbol Alignment",
+      "titleHi": "प्राचीन प्रतीक संरेखण",
+      "linkedMissionId": "ch04_m02_ancient_symbols",
+      "requiredEvidenceIds": [
+        "ev_temple_symbol_rubbing"
+      ],
+      "tokens": [
+        "Sun",
+        "Shadow",
+        "Echo",
+        "Lotus"
+      ]
+    },
+    {
+      "puzzleId": "puz_temple_three_chambers",
+      "chapterIndex": 4,
+      "type": "Sequence",
+      "titleEn": "Three Chamber Puzzles",
+      "titleHi": "तीन कक्ष पहेलियाँ",
+      "linkedMissionId": "ch04_m03_the_three_chambers",
+      "tokens": [
+        "Chamber1",
+        "Chamber2",
+        "Chamber3"
+      ]
+    },
+    {
+      "puzzleId": "puz_ch04_temple_mechanism",
+      "chapterIndex": 4,
+      "type": "AncientMechanism",
+      "titleEn": "Temple Mechanism Investigation",
+      "titleHi": "मंदिर यंत्र जांच",
+      "linkedMissionId": "ch04_m05_the_origin_of_echo",
+      "tokens": [
+        "SealLeft",
+        "SealCenter",
+        "SealRight"
+      ]
+    },
+    {
+      "puzzleId": "puz_ch05_final_recording",
+      "chapterIndex": 5,
+      "type": "EvidenceBased",
+      "titleEn": "Final Recording Clues",
+      "titleHi": "अंतिम रिकॉर्डिंग सुराग",
+      "linkedMissionId": "ch05_m01_the_final_recording",
+      "requiredEvidenceIds": [
+        "ev_final_recording"
+      ]
+    },
+    {
+      "puzzleId": "puz_ch05_memory_reconstruction",
+      "chapterIndex": 5,
+      "type": "ObjectArrangement",
+      "titleEn": "Memory Reconstruction Puzzle",
+      "titleHi": "स्मृति पुनर्निर्माण पहेली",
+      "linkedMissionId": "ch05_m02_lost_memories",
+      "tokens": [
+        "Village",
+        "Forest",
+        "Mansion",
+        "Temple"
+      ]
+    },
+    {
+      "puzzleId": "puz_ch05_last_mechanism",
+      "chapterIndex": 5,
+      "type": "AncientMechanism",
+      "titleEn": "Final Echo Mechanism Puzzle",
+      "titleHi": "अंतिम इको यंत्र पहेली",
+      "linkedMissionId": "ch05_m04_the_last_mechanism",
+      "tokens": [
+        "Echo1",
+        "Echo2",
+        "Echo3",
+        "Core"
+      ]
+    }
+  ]
+}

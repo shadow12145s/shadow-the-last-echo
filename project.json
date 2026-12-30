@@ -1,0 +1,460 @@
+{
+  "firstLayout": "MainMenu",
+  "gdVersion": {
+    "build": 212,
+    "major": 5,
+    "minor": 4,
+    "revision": 0
+  },
+  "properties": {
+    "adaptGameResolutionAtRuntime": true,
+    "antialiasingMode": "MSAA",
+    "antialisingEnabledOnMobile": false,
+    "folderProject": false,
+    "orientation": "landscape",
+    "packageName": "com.shadowthelastecho.game",
+    "pixelsRounding": false,
+    "projectUuid": "7c9d4e2a-6b18-4f53-9a8c-202612300001",
+    "scaleMode": "linear",
+    "sizeOnStartupMode": "adaptWidth",
+    "templateSlug": "",
+    "useExternalSourceFiles": true,
+    "version": "1.0.0",
+    "name": "SHADOW: THE LAST ECHO",
+    "description": "Five-chapter supernatural mystery thriller set in Kaalvan Village, Whispering Forest, Forgotten Mansion, Ancient Temple, and Echo Chamber.",
+    "author": "SHADOW Team",
+    "windowWidth": 1280,
+    "windowHeight": 720,
+    "latestCompilationDirectory": "builds",
+    "maxFPS": 60,
+    "minFPS": 20,
+    "verticalSync": false,
+    "platformSpecificAssets": {},
+    "loadingScreen": {
+      "backgroundColor": 526344,
+      "showGDevelopSplash": false
+    },
+    "currentPlatform": "GDevelop JS platform",
+    "extensionProperties": [],
+    "platforms": [
+      {
+        "name": "GDevelop JS platform"
+      }
+    ]
+  },
+  "resources": {
+    "resources": []
+  },
+  "objects": [],
+  "objectsFolderStructure": {
+    "folderName": "__ROOT"
+  },
+  "objectsGroups": [],
+  "variables": [
+    {
+      "name": "GameLanguage",
+      "type": "string",
+      "value": "en"
+    },
+    {
+      "name": "CurrentChapter",
+      "type": "number",
+      "value": 1
+    },
+    {
+      "name": "ActiveMissionId",
+      "type": "string",
+      "value": "ch01_m01_the_arrival"
+    },
+    {
+      "name": "ActiveSceneName",
+      "type": "string",
+      "value": "MainMenu"
+    },
+    {
+      "name": "IsPaused",
+      "type": "boolean",
+      "value": false
+    },
+    {
+      "name": "AudioMuted",
+      "type": "boolean",
+      "value": false
+    },
+    {
+      "name": "SaveSchemaVersion",
+      "type": "number",
+      "value": 1
+    },
+    {
+      "name": "PlayerState",
+      "type": "string",
+      "value": "idle"
+    },
+    {
+      "name": "PlayerStamina",
+      "type": "number",
+      "value": 100
+    },
+    {
+      "name": "ActiveInteractableId",
+      "type": "string",
+      "value": ""
+    },
+    {
+      "name": "ExaminedCount",
+      "type": "number",
+      "value": 0
+    },
+    {
+      "name": "GraphicsQuality",
+      "type": "string",
+      "value": "medium"
+    },
+    {
+      "name": "FlashlightOn",
+      "type": "boolean",
+      "value": false
+    },
+    {
+      "name": "SolvedPuzzlesCount",
+      "type": "number",
+      "value": 0
+    },
+    {
+      "name": "IsStoryCompleted",
+      "type": "boolean",
+      "value": false
+    }
+  ],
+  "layouts": [
+    {
+      "name": "MainMenu",
+      "mangledName": "MainMenu",
+      "r": 12,
+      "v": 15,
+      "b": 24,
+      "standardSortMethod": true,
+      "stopSoundsOnStartup": false,
+      "title": "SHADOW: THE LAST ECHO — Main Menu",
+      "uiSettings": {
+        "grid": false
+      },
+      "variables": [],
+      "instances": [],
+      "objects": [],
+      "objectsGroups": [],
+      "layers": [
+        {
+          "name": "",
+          "visibility": true,
+          "effects": [],
+          "ambientLightColorR": 255,
+          "ambientLightColorG": 255,
+          "ambientLightColorB": 255,
+          "isLightingLayer": false,
+          "followBaseLayerCamera": false,
+          "renderingType": "2d"
+        }
+      ],
+      "behaviorsSharedData": [],
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::JsCode",
+          "inlineCode": [
+            "// Main menu, save slots, chapter select, settings & audio bootstrap."
+          ],
+          "parameterObjects": "",
+          "useStrict": true
+        }
+      ]
+    },
+    {
+      "name": "KaalvanVillage",
+      "mangledName": "KaalvanVillage",
+      "r": 14,
+      "v": 20,
+      "b": 34,
+      "standardSortMethod": true,
+      "stopSoundsOnStartup": false,
+      "title": "Chapter 1 — The Return (Kaalvan Village)",
+      "uiSettings": {
+        "grid": false
+      },
+      "variables": [],
+      "instances": [],
+      "objects": [],
+      "objectsGroups": [],
+      "layers": [
+        {
+          "name": "",
+          "visibility": true,
+          "effects": [],
+          "ambientLightColorR": 165,
+          "ambientLightColorG": 180,
+          "ambientLightColorB": 215,
+          "isLightingLayer": false,
+          "followBaseLayerCamera": false,
+          "renderingType": "3d"
+        },
+        {
+          "name": "UI",
+          "visibility": true,
+          "effects": [],
+          "ambientLightColorR": 255,
+          "ambientLightColorG": 255,
+          "ambientLightColorB": 255,
+          "isLightingLayer": false,
+          "followBaseLayerCamera": false,
+          "renderingType": "2d"
+        }
+      ],
+      "behaviorsSharedData": [],
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::JsCode",
+          "inlineCode": [
+            "// Runtime module: scenes/chapter_builder.js (KaalvanVillage)"
+          ],
+          "parameterObjects": "",
+          "useStrict": true
+        }
+      ]
+    },
+    {
+      "name": "WhisperingForest",
+      "mangledName": "WhisperingForest",
+      "r": 10,
+      "v": 26,
+      "b": 22,
+      "standardSortMethod": true,
+      "stopSoundsOnStartup": false,
+      "title": "Chapter 2 — The Whispering Forest",
+      "uiSettings": {
+        "grid": false
+      },
+      "variables": [],
+      "instances": [],
+      "objects": [],
+      "objectsGroups": [],
+      "layers": [
+        {
+          "name": "",
+          "visibility": true,
+          "effects": [],
+          "ambientLightColorR": 165,
+          "ambientLightColorG": 180,
+          "ambientLightColorB": 215,
+          "isLightingLayer": false,
+          "followBaseLayerCamera": false,
+          "renderingType": "3d"
+        },
+        {
+          "name": "UI",
+          "visibility": true,
+          "effects": [],
+          "ambientLightColorR": 255,
+          "ambientLightColorG": 255,
+          "ambientLightColorB": 255,
+          "isLightingLayer": false,
+          "followBaseLayerCamera": false,
+          "renderingType": "2d"
+        }
+      ],
+      "behaviorsSharedData": [],
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::JsCode",
+          "inlineCode": [
+            "// Runtime module: scenes/chapter_builder.js (WhisperingForest)"
+          ],
+          "parameterObjects": "",
+          "useStrict": true
+        }
+      ]
+    },
+    {
+      "name": "ForgottenMansion",
+      "mangledName": "ForgottenMansion",
+      "r": 22,
+      "v": 18,
+      "b": 22,
+      "standardSortMethod": true,
+      "stopSoundsOnStartup": false,
+      "title": "Chapter 3 — The Forgotten Mansion",
+      "uiSettings": {
+        "grid": false
+      },
+      "variables": [],
+      "instances": [],
+      "objects": [],
+      "objectsGroups": [],
+      "layers": [
+        {
+          "name": "",
+          "visibility": true,
+          "effects": [],
+          "ambientLightColorR": 165,
+          "ambientLightColorG": 180,
+          "ambientLightColorB": 215,
+          "isLightingLayer": false,
+          "followBaseLayerCamera": false,
+          "renderingType": "3d"
+        },
+        {
+          "name": "UI",
+          "visibility": true,
+          "effects": [],
+          "ambientLightColorR": 255,
+          "ambientLightColorG": 255,
+          "ambientLightColorB": 255,
+          "isLightingLayer": false,
+          "followBaseLayerCamera": false,
+          "renderingType": "2d"
+        }
+      ],
+      "behaviorsSharedData": [],
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::JsCode",
+          "inlineCode": [
+            "// Runtime module: scenes/chapter_builder.js (ForgottenMansion)"
+          ],
+          "parameterObjects": "",
+          "useStrict": true
+        }
+      ]
+    },
+    {
+      "name": "AncientTemple",
+      "mangledName": "AncientTemple",
+      "r": 32,
+      "v": 20,
+      "b": 14,
+      "standardSortMethod": true,
+      "stopSoundsOnStartup": false,
+      "title": "Chapter 4 — The Ancient Temple",
+      "uiSettings": {
+        "grid": false
+      },
+      "variables": [],
+      "instances": [],
+      "objects": [],
+      "objectsGroups": [],
+      "layers": [
+        {
+          "name": "",
+          "visibility": true,
+          "effects": [],
+          "ambientLightColorR": 165,
+          "ambientLightColorG": 180,
+          "ambientLightColorB": 215,
+          "isLightingLayer": false,
+          "followBaseLayerCamera": false,
+          "renderingType": "3d"
+        },
+        {
+          "name": "UI",
+          "visibility": true,
+          "effects": [],
+          "ambientLightColorR": 255,
+          "ambientLightColorG": 255,
+          "ambientLightColorB": 255,
+          "isLightingLayer": false,
+          "followBaseLayerCamera": false,
+          "renderingType": "2d"
+        }
+      ],
+      "behaviorsSharedData": [],
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::JsCode",
+          "inlineCode": [
+            "// Runtime module: scenes/chapter_builder.js (AncientTemple)"
+          ],
+          "parameterObjects": "",
+          "useStrict": true
+        }
+      ]
+    },
+    {
+      "name": "EchoChamber",
+      "mangledName": "EchoChamber",
+      "r": 10,
+      "v": 16,
+      "b": 36,
+      "standardSortMethod": true,
+      "stopSoundsOnStartup": false,
+      "title": "Chapter 5 — The Last Echo (Echo Chamber)",
+      "uiSettings": {
+        "grid": false
+      },
+      "variables": [],
+      "instances": [],
+      "objects": [],
+      "objectsGroups": [],
+      "layers": [
+        {
+          "name": "",
+          "visibility": true,
+          "effects": [],
+          "ambientLightColorR": 165,
+          "ambientLightColorG": 180,
+          "ambientLightColorB": 215,
+          "isLightingLayer": false,
+          "followBaseLayerCamera": false,
+          "renderingType": "3d"
+        },
+        {
+          "name": "UI",
+          "visibility": true,
+          "effects": [],
+          "ambientLightColorR": 255,
+          "ambientLightColorG": 255,
+          "ambientLightColorB": 255,
+          "isLightingLayer": false,
+          "followBaseLayerCamera": false,
+          "renderingType": "2d"
+        }
+      ],
+      "behaviorsSharedData": [],
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::JsCode",
+          "inlineCode": [
+            "// Runtime module: scenes/chapter_builder.js (EchoChamber)"
+          ],
+          "parameterObjects": "",
+          "useStrict": true
+        }
+      ]
+    }
+  ],
+  "externalEvents": [
+    {
+      "name": "ShadowCoreEvents",
+      "associatedLayout": "KaalvanVillage",
+      "events": []
+    },
+    {
+      "name": "ShadowMenuEvents",
+      "associatedLayout": "MainMenu",
+      "events": []
+    }
+  ],
+  "externalLayouts": [],
+  "eventsFunctionsExtensions": [
+    {
+      "name": "ShadowCore",
+      "fullName": "SHADOW Core Systems",
+      "description": "Bridges modular JS gameplay, mission, inventory, dialogue, save, and audio managers into GDevelop.",
+      "version": "0.2.0",
+      "author": "SHADOW Team",
+      "tags": "shadow,mystery,save,dialogue,missions",
+      "category": "General",
+      "eventsFunctions": [],
+      "eventsBasedBehaviors": [],
+      "eventsBasedObjects": []
+    }
+  ]
+}

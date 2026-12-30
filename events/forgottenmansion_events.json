@@ -1,0 +1,28 @@
+{
+  "layout": "ForgottenMansion",
+  "chapterIndex": 3,
+  "title": "Chapter 3 \u2014 The Forgotten Mansion",
+  "version": 1,
+  "events": [
+    {
+      "id": "evt_ch03_load",
+      "trigger": "onSceneStart",
+      "action": "ChapterBuilder.mount('ForgottenMansion') + AudioManager.setBiome('ForgottenMansion') + CutsceneManager.play('intro_ch03')"
+    },
+    {
+      "id": "evt_ch03_tick",
+      "trigger": "onFrame",
+      "action": "PlayerManager.step(dt) + Flashlight.update(dt) + Particles.update(dt) + AudioManager.updateFootsteps()"
+    },
+    {
+      "id": "evt_ch03_interact",
+      "trigger": "onInteractPressed",
+      "action": "InteractionManager.execute() -> Dialogue / Puzzle / Pickup / Portal"
+    },
+    {
+      "id": "evt_ch03_autosave",
+      "trigger": "onChapterCheckpoint",
+      "action": "SaveManager.saveToSlot(0, GameManager.captureSnapshot(0, true))"
+    }
+  ]
+}

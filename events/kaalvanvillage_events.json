@@ -1,0 +1,28 @@
+{
+  "layout": "KaalvanVillage",
+  "chapterIndex": 1,
+  "title": "Chapter 1 \u2014 The Return (Kaalvan Village)",
+  "version": 1,
+  "events": [
+    {
+      "id": "evt_ch01_load",
+      "trigger": "onSceneStart",
+      "action": "ChapterBuilder.mount('KaalvanVillage') + AudioManager.setBiome('KaalvanVillage') + CutsceneManager.play('intro_ch01')"
+    },
+    {
+      "id": "evt_ch01_tick",
+      "trigger": "onFrame",
+      "action": "PlayerManager.step(dt) + Flashlight.update(dt) + Particles.update(dt) + AudioManager.updateFootsteps()"
+    },
+    {
+      "id": "evt_ch01_interact",
+      "trigger": "onInteractPressed",
+      "action": "InteractionManager.execute() -> Dialogue / Puzzle / Pickup / Portal"
+    },
+    {
+      "id": "evt_ch01_autosave",
+      "trigger": "onChapterCheckpoint",
+      "action": "SaveManager.saveToSlot(0, GameManager.captureSnapshot(0, true))"
+    }
+  ]
+}

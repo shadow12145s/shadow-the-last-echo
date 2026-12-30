@@ -1,0 +1,580 @@
+{
+  "gameTitle": "SHADOW: THE LAST ECHO",
+  "schemaVersion": 1,
+  "endingCount": 1,
+  "endingPolicy": "Single finalized cinematic ending triggered exclusively by Chapter 5 Mission 25 ('The Last Echo').",
+  "chapters": [
+    {
+      "chapterIndex": 1,
+      "chapterId": "ch01_the_return",
+      "titleEn": "The Return",
+      "titleHi": "वापसी",
+      "sceneName": "Ch01_Village",
+      "missions": [
+        {
+          "id": "ch01_m01_the_arrival",
+          "order": 1,
+          "titleEn": "The Arrival",
+          "titleHi": "आगमन",
+          "prereqs": [],
+          "next": "ch01_m02_old_memories",
+          "objectives": [
+            {
+              "id": "obj_01",
+              "type": "ReachLocation",
+              "target": "loc_village_entrance",
+              "count": 1
+            },
+            {
+              "id": "obj_02",
+              "type": "TalkToNPC",
+              "target": "dlg_ch01_baba_welcome",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "id": "ch01_m02_old_memories",
+          "order": 2,
+          "titleEn": "Old Memories",
+          "titleHi": "पुरानी यादें",
+          "prereqs": [
+            "ch01_m01_the_arrival"
+          ],
+          "next": "ch01_m03_the_locked_room",
+          "objectives": [
+            {
+              "id": "obj_01",
+              "type": "InteractWithObject",
+              "target": "obj_childhood_courtyard",
+              "count": 1
+            },
+            {
+              "id": "obj_02",
+              "type": "TriggerCinematic",
+              "target": "evt_ch01_memory_echo",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "id": "ch01_m03_the_locked_room",
+          "order": 3,
+          "titleEn": "The Locked Room",
+          "titleHi": "बंद कमरा",
+          "prereqs": [
+            "ch01_m02_old_memories"
+          ],
+          "next": "ch01_m04_the_photograph",
+          "objectives": [
+            {
+              "id": "obj_01",
+              "type": "CollectEvidence",
+              "target": "ev_rusty_house_key",
+              "count": 1
+            },
+            {
+              "id": "obj_02",
+              "type": "InteractWithObject",
+              "target": "door_ancestral_room",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "id": "ch01_m04_the_photograph",
+          "order": 4,
+          "titleEn": "The Photograph",
+          "titleHi": "तस्वीर",
+          "prereqs": [
+            "ch01_m03_the_locked_room"
+          ],
+          "next": "ch01_m05_midnight_bell",
+          "objectives": [
+            {
+              "id": "obj_01",
+              "type": "DiscoverHiddenClue",
+              "target": "ev_old_family_photo",
+              "count": 1
+            },
+            {
+              "id": "obj_02",
+              "type": "TalkToNPC",
+              "target": "dlg_ch01_meera_photo",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "id": "ch01_m05_midnight_bell",
+          "order": 5,
+          "titleEn": "Midnight Bell",
+          "titleHi": "आधी रात की घंटी",
+          "prereqs": [
+            "ch01_m04_the_photograph"
+          ],
+          "next": "ch02_m01_the_forest_gate",
+          "objectives": [
+            {
+              "id": "obj_01",
+              "type": "ReachLocation",
+              "target": "loc_village_shrine_bell",
+              "count": 1
+            },
+            {
+              "id": "obj_02",
+              "type": "CompleteChapterObjective",
+              "target": "ch01_bell_rung",
+              "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapterIndex": 2,
+      "chapterId": "ch02_the_whispering_forest",
+      "titleEn": "The Whispering Forest",
+      "titleHi": "फुसफुसाता जंगल",
+      "sceneName": "Ch02_Forest",
+      "missions": [
+        {
+          "id": "ch02_m01_the_forest_gate",
+          "order": 1,
+          "titleEn": "The Forest Gate",
+          "titleHi": "जंगल का द्वार",
+          "prereqs": [
+            "ch01_m05_midnight_bell"
+          ],
+          "next": "ch02_m02_broken_markers",
+          "objectives": [
+            {
+              "id": "obj_01",
+              "type": "ReachLocation",
+              "target": "loc_forest_gate",
+              "count": 1
+            },
+            {
+              "id": "obj_02",
+              "type": "InteractWithObject",
+              "target": "gate_forest_entry",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "id": "ch02_m02_broken_markers",
+          "order": 2,
+          "titleEn": "Broken Markers",
+          "titleHi": "टूटे हुए चिह्न",
+          "prereqs": [
+            "ch02_m01_the_forest_gate"
+          ],
+          "next": "ch02_m03_the_lost_path",
+          "objectives": [
+            {
+              "id": "obj_01",
+              "type": "DiscoverHiddenClue",
+              "target": "ev_broken_trail_marker",
+              "count": 3
+            }
+          ]
+        },
+        {
+          "id": "ch02_m03_the_lost_path",
+          "order": 3,
+          "titleEn": "The Lost Path",
+          "titleHi": "खोया हुआ रास्ता",
+          "prereqs": [
+            "ch02_m02_broken_markers"
+          ],
+          "next": "ch02_m04_meeras_secret",
+          "objectives": [
+            {
+              "id": "obj_01",
+              "type": "SolvePuzzle",
+              "target": "puz_forest_echo_path",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "id": "ch02_m04_meeras_secret",
+          "order": 4,
+          "titleEn": "Meera's Secret",
+          "titleHi": "मीरा का रहस्य",
+          "prereqs": [
+            "ch02_m03_the_lost_path"
+          ],
+          "next": "ch02_m05_the_watcher",
+          "objectives": [
+            {
+              "id": "obj_01",
+              "type": "CollectEvidence",
+              "target": "ev_meera_letter",
+              "count": 1
+            },
+            {
+              "id": "obj_02",
+              "type": "TalkToNPC",
+              "target": "dlg_ch02_meera_secret",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "id": "ch02_m05_the_watcher",
+          "order": 5,
+          "titleEn": "The Watcher",
+          "titleHi": "द वॉचर",
+          "prereqs": [
+            "ch02_m04_meeras_secret"
+          ],
+          "next": "ch03_m01_the_forgotten_mansion",
+          "objectives": [
+            {
+              "id": "obj_01",
+              "type": "TriggerCinematic",
+              "target": "evt_ch02_watcher_reveal",
+              "count": 1
+            },
+            {
+              "id": "obj_02",
+              "type": "CompleteChapterObjective",
+              "target": "ch02_forest_exit",
+              "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapterIndex": 3,
+      "chapterId": "ch03_the_forgotten_mansion",
+      "titleEn": "The Forgotten Mansion",
+      "titleHi": "भुलाई गई हवेली",
+      "sceneName": "Ch03_Mansion",
+      "missions": [
+        {
+          "id": "ch03_m01_the_forgotten_mansion",
+          "order": 1,
+          "titleEn": "The Forgotten Mansion",
+          "titleHi": "भुलाई गई हवेली",
+          "prereqs": [
+            "ch02_m05_the_watcher"
+          ],
+          "next": "ch03_m02_fathers_diary",
+          "objectives": [
+            {
+              "id": "obj_01",
+              "type": "ReachLocation",
+              "target": "loc_mansion_foyer",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "id": "ch03_m02_fathers_diary",
+          "order": 2,
+          "titleEn": "Father's Diary",
+          "titleHi": "पिता की डायरी",
+          "prereqs": [
+            "ch03_m01_the_forgotten_mansion"
+          ],
+          "next": "ch03_m03_the_hidden_basement",
+          "objectives": [
+            {
+              "id": "obj_01",
+              "type": "CollectEvidence",
+              "target": "ev_fathers_diary",
+              "count": 1
+            },
+            {
+              "id": "obj_02",
+              "type": "InteractWithObject",
+              "target": "obj_study_desk",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "id": "ch03_m03_the_hidden_basement",
+          "order": 3,
+          "titleEn": "The Hidden Basement",
+          "titleHi": "छिपा हुआ तहखाना",
+          "prereqs": [
+            "ch03_m02_fathers_diary"
+          ],
+          "next": "ch03_m04_the_memory_puzzle",
+          "objectives": [
+            {
+              "id": "obj_01",
+              "type": "DiscoverHiddenClue",
+              "target": "obj_basement_switch",
+              "count": 1
+            },
+            {
+              "id": "obj_02",
+              "type": "ReachLocation",
+              "target": "loc_mansion_basement",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "id": "ch03_m04_the_memory_puzzle",
+          "order": 4,
+          "titleEn": "The Memory Puzzle",
+          "titleHi": "स्मृति पहेली",
+          "prereqs": [
+            "ch03_m03_the_hidden_basement"
+          ],
+          "next": "ch03_m05_the_last_recording",
+          "objectives": [
+            {
+              "id": "obj_01",
+              "type": "SolvePuzzle",
+              "target": "puz_mansion_memory_lock",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "id": "ch03_m05_the_last_recording",
+          "order": 5,
+          "titleEn": "The Last Recording",
+          "titleHi": "आखिरी रिकॉर्डिंग",
+          "prereqs": [
+            "ch03_m04_the_memory_puzzle"
+          ],
+          "next": "ch04_m01_enter_the_temple",
+          "objectives": [
+            {
+              "id": "obj_01",
+              "type": "CollectEvidence",
+              "target": "ev_tape_recording_01",
+              "count": 1
+            },
+            {
+              "id": "obj_02",
+              "type": "CompleteChapterObjective",
+              "target": "ch03_recording_heard",
+              "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapterIndex": 4,
+      "chapterId": "ch04_the_ancient_temple",
+      "titleEn": "The Ancient Temple",
+      "titleHi": "प्राचीन मंदिर",
+      "sceneName": "Ch04_Temple",
+      "missions": [
+        {
+          "id": "ch04_m01_enter_the_temple",
+          "order": 1,
+          "titleEn": "Enter the Temple",
+          "titleHi": "मंदिर में प्रवेश",
+          "prereqs": [
+            "ch03_m05_the_last_recording"
+          ],
+          "next": "ch04_m02_ancient_symbols",
+          "objectives": [
+            {
+              "id": "obj_01",
+              "type": "ReachLocation",
+              "target": "loc_temple_sanctum_entry",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "id": "ch04_m02_ancient_symbols",
+          "order": 2,
+          "titleEn": "Ancient Symbols",
+          "titleHi": "प्राचीन प्रतीक",
+          "prereqs": [
+            "ch04_m01_enter_the_temple"
+          ],
+          "next": "ch04_m03_the_three_chambers",
+          "objectives": [
+            {
+              "id": "obj_01",
+              "type": "DiscoverHiddenClue",
+              "target": "ev_temple_symbol_rubbing",
+              "count": 3
+            }
+          ]
+        },
+        {
+          "id": "ch04_m03_the_three_chambers",
+          "order": 3,
+          "titleEn": "The Three Chambers",
+          "titleHi": "तीन कक्ष",
+          "prereqs": [
+            "ch04_m02_ancient_symbols"
+          ],
+          "next": "ch04_m04_the_keepers_confession",
+          "objectives": [
+            {
+              "id": "obj_01",
+              "type": "SolvePuzzle",
+              "target": "puz_temple_three_chambers",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "id": "ch04_m04_the_keepers_confession",
+          "order": 4,
+          "titleEn": "The Keeper's Confession",
+          "titleHi": "रक्षक का स्वीकारोक्ति",
+          "prereqs": [
+            "ch04_m03_the_three_chambers"
+          ],
+          "next": "ch04_m05_the_origin_of_echo",
+          "objectives": [
+            {
+              "id": "obj_01",
+              "type": "TalkToNPC",
+              "target": "dlg_ch04_baba_confession",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "id": "ch04_m05_the_origin_of_echo",
+          "order": 5,
+          "titleEn": "The Origin of Echo",
+          "titleHi": "प्रतिध्वनि की उत्पत्ति",
+          "prereqs": [
+            "ch04_m04_the_keepers_confession"
+          ],
+          "next": "ch05_m01_the_final_recording",
+          "objectives": [
+            {
+              "id": "obj_01",
+              "type": "TriggerCinematic",
+              "target": "evt_ch04_origin_revelation",
+              "count": 1
+            },
+            {
+              "id": "obj_02",
+              "type": "CompleteChapterObjective",
+              "target": "ch04_seal_broken",
+              "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapterIndex": 5,
+      "chapterId": "ch05_the_last_echo",
+      "titleEn": "The Last Echo",
+      "titleHi": "द लास्ट इको",
+      "sceneName": "Ch05_TheLastEcho",
+      "missions": [
+        {
+          "id": "ch05_m01_the_final_recording",
+          "order": 1,
+          "titleEn": "The Final Recording",
+          "titleHi": "अंतिम रिकॉर्डिंग",
+          "prereqs": [
+            "ch04_m05_the_origin_of_echo"
+          ],
+          "next": "ch05_m02_lost_memories",
+          "objectives": [
+            {
+              "id": "obj_01",
+              "type": "CollectEvidence",
+              "target": "ev_final_recording",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "id": "ch05_m02_lost_memories",
+          "order": 2,
+          "titleEn": "Lost Memories",
+          "titleHi": "खोई हुई यादें",
+          "prereqs": [
+            "ch05_m01_the_final_recording"
+          ],
+          "next": "ch05_m03_the_truth_about_father",
+          "objectives": [
+            {
+              "id": "obj_01",
+              "type": "TriggerCinematic",
+              "target": "evt_ch05_lost_memories",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "id": "ch05_m03_the_truth_about_father",
+          "order": 3,
+          "titleEn": "The Truth About Father",
+          "titleHi": "पिता का सच",
+          "prereqs": [
+            "ch05_m02_lost_memories"
+          ],
+          "next": "ch05_m04_the_last_mechanism",
+          "objectives": [
+            {
+              "id": "obj_01",
+              "type": "TalkToNPC",
+              "target": "dlg_ch05_watcher_truth",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "id": "ch05_m04_the_last_mechanism",
+          "order": 4,
+          "titleEn": "The Last Mechanism",
+          "titleHi": "अंतिम यंत्र",
+          "prereqs": [
+            "ch05_m03_the_truth_about_father"
+          ],
+          "next": "ch05_m05_the_last_echo",
+          "objectives": [
+            {
+              "id": "obj_01",
+              "type": "SolvePuzzle",
+              "target": "puz_ch05_last_mechanism",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "id": "ch05_m05_the_last_echo",
+          "order": 5,
+          "titleEn": "The Last Echo",
+          "titleHi": "द लास्ट इको",
+          "prereqs": [
+            "ch05_m04_the_last_mechanism"
+          ],
+          "next": "",
+          "triggersFinalCinematicEnding": true,
+          "objectives": [
+            {
+              "id": "obj_01",
+              "type": "TriggerCinematic",
+              "target": "evt_ch05_final_cinematic_ending",
+              "count": 1
+            },
+            {
+              "id": "obj_02",
+              "type": "CompleteChapterObjective",
+              "target": "ch05_story_complete",
+              "count": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
